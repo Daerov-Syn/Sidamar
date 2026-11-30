@@ -7,7 +7,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 
-return Application::configure(basePath: dirname(__DIR__))
+$app = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
         api: __DIR__.'/../routes/api.php',
@@ -39,8 +39,8 @@ return Application::configure(basePath: dirname(__DIR__))
     })->create();
 
 // Arahkan storage ke /tmp/storage saat di lingkungan serverless Vercel
-if (isset($_SERVER['VERCEL']) || isset($_ENV['VERCEL']) || env('VERCEL') || !is_writable(storage_path())) {
-    $app->useStoragePath('/tmp/storage');
+if (isset($_SERVER['VERCEL']) || isset($_ENV['VERCEL']) || env('VERCEL')) {
+    $app->useStoragePath(sys_get_temp_dir().'/storage');
 }
 
 return $app;

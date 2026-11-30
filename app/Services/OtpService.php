@@ -5,8 +5,12 @@ namespace App\Services;
 use App\Mail\OtpMail;
 use App\Models\Admin;
 use App\Models\Otp;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\ValidationException;
+use Throwable;
 
 class OtpService
 {
@@ -19,39 +23,36 @@ class OtpService
      */
     public function kirimOtp(Admin $admin): void
     {
-        // Hapus OTP lama milik admin ini
-        Otp::where('admin_id', $admin->id)->delete();
-
-        // Generate 6 digit OTP
-        $kode = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-
-        Otp::create([
-            'admin_id'   => $admin->id,
-            'kode'       => $kode,
-            'kode_hash'  => Hash::make($kode),
-            'expires_at' => now()->addMinutes(self::EXPIRY_MINUTES),
-            'attempts'   => 0,
-        ]);
-
-        // Kirim email (pastikan MAIL_ config sudah diisi di .env)
-        if (config('mail.default') === 'log' || (config('mail.default') === 'smtp' && empty(config('mail.mailers.smtp.password')))) {
-            session()->flash('dev_otp_code', $kode);
-            return;
+        $deliveryError = ['email' => 'Kode verifikasi belum dapat dikirim. Silakan coba lagi atau hubungi administrator.'];
+        $mailer = config('mail.default');
+        if (in_array(config("mail.mailers.{$mailer}.transport"), ['array', 'log'], true)) {
+            throw ValidationException::withMessages($deliveryError);
         }
 
-        try {
-            Mail::to($admin->email)->send(new OtpMail($kode, $admin->username));
-        } catch (\Throwable $e) {
-            \Illuminate\Support\Facades\Log::error('Gagal mengirim email OTP: ' . $e->getMessage());
+        DB::transaction(function () use ($admin, $deliveryError): void {
+            $recipient = Admin::query()->lockForUpdate()->findOrFail($admin->id);
+            $kode = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+            $recipient->otps()->delete();
+            $recipient->otps()->create([
+                'kode_hash' => Hash::make($kode),
+                'expires_at' => now()->addMinutes(self::EXPIRY_MINUTES),
+                'attempts' => 0,
+            ]);
 
-            // Fallback: tampilkan kode OTP di halaman agar admin tetap bisa login
-            session()->flash('dev_otp_code', $kode);
-            session()->flash('otp_mail_error', $e->getMessage());
-        }
+            try {
+                Mail::to($recipient->email)->send(new OtpMail($kode, $recipient->username));
+            } catch (Throwable $exception) {
+                Log::error('Pengiriman email OTP gagal.', ['admin_id' => $recipient->id, 'exception_type' => $exception::class]);
+
+                throw ValidationException::withMessages($deliveryError);
+            }
+        });
     }
 
     /**
      * Verifikasi kode OTP yang dimasukkan admin.
+     *
+     * @return array{valid: bool, pesan: string}
      */
     public function verifikasiOtp(Admin $admin, string $kode): array
     {

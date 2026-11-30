@@ -1,0 +1,619 @@
+[
+  {
+    "slug": "lapor-jual",
+    "nama": "Lapor Jual",
+    "deskripsi": "Blokir Lapor Jual ERI & Layanan Progresif",
+    "warna": "#1E88E5",
+    "kategori": {
+      "nama": "Pemblokiran & Pelaporan",
+      "warna": "#1E88E5"
+    },
+    "berkas": [
+      {
+        "urutan": 1,
+        "teks": "KTP Asli Pemilik",
+        "fotokopi": "Fotokopi 2x",
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 2,
+        "teks": "STNK Asli",
+        "fotokopi": null,
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 3,
+        "teks": "BPKB Asli",
+        "fotokopi": "Fotokopi 1x",
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 4,
+        "teks": "Surat Keterangan Lapor Jual",
+        "fotokopi": null,
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 5,
+        "teks": "Surat Pernyataan Bermaterai Rp 10.000",
+        "fotokopi": null,
+        "keterangan": "Pernyataan pelepasan kepemilikan kendaraan",
+        "wajib_asli": false
+      }
+    ],
+    "langkah": [
+      {
+        "urutan": 1,
+        "teks": "Antrian MTC",
+        "kode_loket": "MTC",
+        "keterangan": "Ambil nomor antrian di Mesin Antrian"
+      },
+      {
+        "urutan": 2,
+        "teks": "Keabsahan VR",
+        "kode_loket": "VR",
+        "keterangan": "Verifikasi kelengkapan dokumen lapor jual"
+      },
+      {
+        "urutan": 3,
+        "teks": "Formulir Lapor Jual",
+        "kode_loket": "FORM",
+        "keterangan": "Isi dan tandatangani formulir lapor jual"
+      },
+      {
+        "urutan": 4,
+        "teks": "Loket ERI",
+        "kode_loket": "ERI",
+        "keterangan": "Proses pemblokiran data kendaraan di sistem ERI"
+      },
+      {
+        "urutan": 5,
+        "teks": "Verifikasi & Validasi",
+        "kode_loket": "VRL",
+        "keterangan": "Konfirmasi data pemblokiran oleh petugas"
+      },
+      {
+        "urutan": 6,
+        "teks": "Penyerahan Bukti",
+        "kode_loket": "OUT",
+        "keterangan": "Terima bukti lapor jual yang telah disahkan"
+      }
+    ]
+  },
+  {
+    "slug": "mutasi-keluar",
+    "nama": "Mutasi Keluar",
+    "deskripsi": "Layanan Pindah Daerah / Fiskal Antardaerah",
+    "warna": "#8E24AA",
+    "kategori": {
+      "nama": "Perpindahan Kendaraan",
+      "warna": "#8E24AA"
+    },
+    "berkas": [
+      {
+        "urutan": 1,
+        "teks": "KTP Asli Pemilik",
+        "fotokopi": "Fotokopi 2x",
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 2,
+        "teks": "STNK Asli",
+        "fotokopi": "Fotokopi 1x",
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 3,
+        "teks": "BPKB Asli",
+        "fotokopi": "Fotokopi 1x",
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 4,
+        "teks": "Fiskal Antar Daerah",
+        "fotokopi": null,
+        "keterangan": "Surat fiskal resmi dari KB SAMSAT Surabaya Timur",
+        "wajib_asli": true
+      },
+      {
+        "urutan": 5,
+        "teks": "Kwitansi Jual Beli Bermaterai Rp 10.000",
+        "fotokopi": null,
+        "keterangan": "Diperlukan jika mutasi keluar disertai pergantian pemilik",
+        "wajib_asli": false
+      }
+    ],
+    "langkah": [
+      {
+        "urutan": 1,
+        "teks": "Antrian MTC",
+        "kode_loket": "MTC",
+        "keterangan": "Ambil nomor antrian di Mesin Antrian"
+      },
+      {
+        "urutan": 2,
+        "teks": "Cek Fisik",
+        "kode_loket": "CF",
+        "keterangan": "Petugas gesek nomor rangka & nomor mesin kendaraan"
+      },
+      {
+        "urutan": 3,
+        "teks": "Keabsahan Fiskal",
+        "kode_loket": "VR",
+        "keterangan": "Verifikasi kelengkapan berkas fiskal antardaerah"
+      },
+      {
+        "urutan": 4,
+        "teks": "Loket Fiskal Antardaerah",
+        "kode_loket": "FISKAL",
+        "keterangan": "Penerbitan surat keterangan fiskal antardaerah"
+      },
+      {
+        "urutan": 5,
+        "teks": "Kasir PNBP",
+        "kode_loket": "KAS",
+        "keterangan": "Pembayaran PNBP penerbitan surat mutasi keluar"
+      },
+      {
+        "urutan": 6,
+        "teks": "Penelitian Berkas Induk",
+        "kode_loket": "PB",
+        "keterangan": "Pemeriksaan pencabutan berkas dari gudang arsip"
+      },
+      {
+        "urutan": 7,
+        "teks": "Pengambilan Berkas Cabutan",
+        "kode_loket": "ARSIP",
+        "keterangan": "Pengambilan bundel berkas cabutan induk mutasi keluar"
+      }
+    ]
+  },
+  {
+    "slug": "mutasi-masuk",
+    "nama": "Mutasi Masuk",
+    "deskripsi": "Pendaftaran Kendaraan Masuk dari Daerah Lain",
+    "warna": "#00897B",
+    "kategori": {
+      "nama": "Perpindahan Kendaraan",
+      "warna": "#8E24AA"
+    },
+    "berkas": [
+      {
+        "urutan": 1,
+        "teks": "KTP Asli Pemilik Baru",
+        "fotokopi": "Fotokopi 2x",
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 2,
+        "teks": "STNK Asli",
+        "fotokopi": "Fotokopi 1x",
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 3,
+        "teks": "BPKB Asli",
+        "fotokopi": "Fotokopi 1x",
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 4,
+        "teks": "Fiskal Antar Daerah",
+        "fotokopi": null,
+        "keterangan": "Surat fiskal dari daerah asal kendaraan",
+        "wajib_asli": true
+      },
+      {
+        "urutan": 5,
+        "teks": "Rekomendasi Polda Jatim",
+        "fotokopi": null,
+        "keterangan": "Surat rekomendasi dari kepolisian daerah",
+        "wajib_asli": true
+      }
+    ],
+    "langkah": [
+      {
+        "urutan": 1,
+        "teks": "Antrian MTC",
+        "kode_loket": "MTC",
+        "keterangan": "Ambil nomor antrian di Mesin Antrian"
+      },
+      {
+        "urutan": 2,
+        "teks": "Cek Fisik",
+        "kode_loket": "CF",
+        "keterangan": "Petugas gesek nomor rangka & nomor mesin kendaraan"
+      },
+      {
+        "urutan": 3,
+        "teks": "Penelitian Berkas",
+        "kode_loket": "PB",
+        "keterangan": "Pemeriksaan kelengkapan dokumen mutasi masuk"
+      },
+      {
+        "urutan": 4,
+        "teks": "Isi Formulir",
+        "kode_loket": "FORM",
+        "keterangan": "Isi formulir pendaftaran kendaraan baru di wilayah ini"
+      },
+      {
+        "urutan": 5,
+        "teks": "Kasir",
+        "kode_loket": "KAS",
+        "keterangan": "Pembayaran PKB dan BBNKB sesuai ketetapan"
+      },
+      {
+        "urutan": 6,
+        "teks": "Penetapan",
+        "kode_loket": "PEN",
+        "keterangan": "Penetapan nomor polisi wilayah Surabaya Timur"
+      },
+      {
+        "urutan": 7,
+        "teks": "Penyerahan STNK",
+        "kode_loket": "P",
+        "keterangan": "Pengambilan STNK baru atas nama pemilik"
+      }
+    ]
+  },
+  {
+    "slug": "kendaraan-baru",
+    "nama": "Kendaraan Baru",
+    "deskripsi": "Pendaftaran BPKB / STNK Kendaraan Baru",
+    "warna": "#16A34A",
+    "kategori": {
+      "nama": "Registrasi Baru",
+      "warna": "#16A34A"
+    },
+    "berkas": [
+      {
+        "urutan": 1,
+        "teks": "Faktur Kendaraan Asli",
+        "fotokopi": null,
+        "keterangan": "Dari dealer / showroom resmi",
+        "wajib_asli": true
+      },
+      {
+        "urutan": 2,
+        "teks": "KTP Asli Pemilik",
+        "fotokopi": "Fotokopi 2x",
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 3,
+        "teks": "Sertifikat Uji Tipe",
+        "fotokopi": null,
+        "keterangan": "Dari Kementerian Perhubungan",
+        "wajib_asli": true
+      },
+      {
+        "urutan": 4,
+        "teks": "SPKB dari Dealer / Karoseri",
+        "fotokopi": "Fotokopi 1x",
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 5,
+        "teks": "Bukti Pembayaran BBNKB",
+        "fotokopi": null,
+        "keterangan": "Dari bank / loket pembayaran resmi",
+        "wajib_asli": false
+      }
+    ],
+    "langkah": [
+      {
+        "urutan": 1,
+        "teks": "Antrian MTC",
+        "kode_loket": "MTC",
+        "keterangan": "Ambil nomor antrian di Mesin Antrian"
+      },
+      {
+        "urutan": 2,
+        "teks": "Cek Fisik Kendaraan Baru",
+        "kode_loket": "CF",
+        "keterangan": "Pengecekan kondisi fisik kendaraan baru"
+      },
+      {
+        "urutan": 3,
+        "teks": "Penelitian Berkas",
+        "kode_loket": "PB",
+        "keterangan": "Pemeriksaan kelengkapan dokumen dealer"
+      },
+      {
+        "urutan": 4,
+        "teks": "Isi Formulir STNK",
+        "kode_loket": "FORM",
+        "keterangan": "Isi data kendaraan dan identitas pemilik"
+      },
+      {
+        "urutan": 5,
+        "teks": "Penetapan",
+        "kode_loket": "PEN",
+        "keterangan": "Penetapan besaran PKB, BBN-KB, dan SWDKLLJ"
+      },
+      {
+        "urutan": 6,
+        "teks": "Kasir",
+        "kode_loket": "KAS",
+        "keterangan": "Pembayaran seluruh komponen pajak dan biaya"
+      },
+      {
+        "urutan": 7,
+        "teks": "Penyerahan STNK + BPKB",
+        "kode_loket": "P",
+        "keterangan": "Pengambilan STNK dan BPKB kendaraan baru"
+      }
+    ]
+  },
+  {
+    "slug": "stnk-duplikat",
+    "nama": "STNK Duplikat",
+    "deskripsi": "Pengurusan STNK Hilang atau Rusak",
+    "warna": "#0284C7",
+    "kategori": {
+      "nama": "Penggantian Dokumen",
+      "warna": "#0284C7"
+    },
+    "berkas": [
+      {
+        "urutan": 1,
+        "teks": "KTP Asli Pemilik",
+        "fotokopi": "Fotokopi 2x",
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 2,
+        "teks": "BPKB Asli",
+        "fotokopi": "Fotokopi 1x",
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 3,
+        "teks": "Surat Keterangan Hilang dari Kepolisian",
+        "fotokopi": null,
+        "keterangan": "Minimal dari Polsek setempat",
+        "wajib_asli": true
+      },
+      {
+        "urutan": 4,
+        "teks": "STNK Lama (Jika rusak)",
+        "fotokopi": null,
+        "keterangan": "Hanya jika kondisi rusak / tidak terbaca, tidak perlu jika hilang",
+        "wajib_asli": false
+      }
+    ],
+    "langkah": [
+      {
+        "urutan": 1,
+        "teks": "Antrian MTC",
+        "kode_loket": "MTC",
+        "keterangan": "Ambil nomor antrian di Mesin Antrian"
+      },
+      {
+        "urutan": 2,
+        "teks": "Cek Fisik",
+        "kode_loket": "CF",
+        "keterangan": "Petugas gesek nomor rangka & nomor mesin kendaraan"
+      },
+      {
+        "urutan": 3,
+        "teks": "Keabsahan VR",
+        "kode_loket": "VR",
+        "keterangan": "Verifikasi surat kehilangan dan dokumen pendukung"
+      },
+      {
+        "urutan": 4,
+        "teks": "Cek BAP Kepolisian",
+        "kode_loket": "BAP",
+        "keterangan": "Konfirmasi laporan kehilangan ke kepolisian"
+      },
+      {
+        "urutan": 5,
+        "teks": "Isi Formulir",
+        "kode_loket": "FORM",
+        "keterangan": "Isi formulir permohonan STNK pengganti"
+      },
+      {
+        "urutan": 6,
+        "teks": "Kasir",
+        "kode_loket": "KAS",
+        "keterangan": "Pembayaran biaya penerbitan STNK pengganti"
+      },
+      {
+        "urutan": 7,
+        "teks": "Penyerahan STNK Baru",
+        "kode_loket": "P",
+        "keterangan": "Pengambilan STNK pengganti yang telah diterbitkan"
+      }
+    ]
+  },
+  {
+    "slug": "perpanjangan-5-tahunan",
+    "nama": "Penul 5 Tahun",
+    "deskripsi": "Pajak 5 Tahunan, Ganti Plat Nomor & Pindah Alamat",
+    "warna": "#7C3AED",
+    "kategori": {
+      "nama": "Perpanjangan & Pembaruan",
+      "warna": "#7C3AED"
+    },
+    "berkas": [
+      {
+        "urutan": 1,
+        "teks": "KTP Asli Pemilik",
+        "fotokopi": "Fotokopi 2x",
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 2,
+        "teks": "STNK Asli",
+        "fotokopi": null,
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 3,
+        "teks": "BPKB Asli",
+        "fotokopi": "Fotokopi 1x",
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 4,
+        "teks": "Bukti Bayar PKB Tahun Lalu",
+        "fotokopi": null,
+        "keterangan": "Lembar STNK / bukti pembayaran tahun sebelumnya",
+        "wajib_asli": false
+      }
+    ],
+    "langkah": [
+      {
+        "urutan": 1,
+        "teks": "Antrian MTC",
+        "kode_loket": "MTC",
+        "keterangan": "Ambil nomor antrian di Mesin Antrian"
+      },
+      {
+        "urutan": 2,
+        "teks": "Cek Fisik",
+        "kode_loket": "CF",
+        "keterangan": "Petugas gesek nomor rangka & nomor mesin kendaraan"
+      },
+      {
+        "urutan": 3,
+        "teks": "Keabsahan VR",
+        "kode_loket": "VR",
+        "keterangan": "Verifikasi dokumen dan data kendaraan oleh petugas"
+      },
+      {
+        "urutan": 4,
+        "teks": "Isi Formulir",
+        "kode_loket": "FORM",
+        "keterangan": "Isi formulir pengesahan 5 tahunan dengan lengkap"
+      },
+      {
+        "urutan": 5,
+        "teks": "Loket PKB Penetapan",
+        "kode_loket": "PKB",
+        "keterangan": "Penetapan besaran pajak 5 tahunan"
+      },
+      {
+        "urutan": 6,
+        "teks": "Kasir",
+        "kode_loket": "KAS",
+        "keterangan": "Pembayaran PKB 5 tahunan, PNBP plat baru & STNK baru"
+      },
+      {
+        "urutan": 7,
+        "teks": "Penyerahan TNKB + STNK Baru",
+        "kode_loket": "P",
+        "keterangan": "Pengambilan plat nomor baru dan STNK"
+      }
+    ]
+  },
+  {
+    "slug": "bbn-intern",
+    "nama": "BBN Intern",
+    "deskripsi": "Balik Nama Kendaraan Bermotor",
+    "warna": "#EA580C",
+    "kategori": {
+      "nama": "Alih Kepemilikan",
+      "warna": "#EA580C"
+    },
+    "berkas": [
+      {
+        "urutan": 1,
+        "teks": "KTP Asli Pembeli (Pemilik Baru)",
+        "fotokopi": "Fotokopi 2x",
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 2,
+        "teks": "KTP Penjual (Pemilik Lama)",
+        "fotokopi": "Fotokopi 1x",
+        "keterangan": null,
+        "wajib_asli": false
+      },
+      {
+        "urutan": 3,
+        "teks": "STNK Asli",
+        "fotokopi": "Fotokopi 1x",
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 4,
+        "teks": "BPKB Asli",
+        "fotokopi": "Fotokopi 1x",
+        "keterangan": null,
+        "wajib_asli": true
+      },
+      {
+        "urutan": 5,
+        "teks": "Kwitansi Jual Beli Bermaterai Rp 10.000",
+        "fotokopi": null,
+        "keterangan": null,
+        "wajib_asli": true
+      }
+    ],
+    "langkah": [
+      {
+        "urutan": 1,
+        "teks": "Antrian MTC",
+        "kode_loket": "MTC",
+        "keterangan": "Ambil nomor antrian di Mesin Antrian"
+      },
+      {
+        "urutan": 2,
+        "teks": "Cek Fisik",
+        "kode_loket": "CF",
+        "keterangan": "Petugas gesek nomor rangka & nomor mesin kendaraan"
+      },
+      {
+        "urutan": 3,
+        "teks": "Keabsahan VR",
+        "kode_loket": "VR",
+        "keterangan": "Verifikasi dokumen kepemilikan baru dan lama"
+      },
+      {
+        "urutan": 4,
+        "teks": "Formulir BBN",
+        "kode_loket": "BBN",
+        "keterangan": "Isi formulir permohonan balik nama kendaraan"
+      },
+      {
+        "urutan": 5,
+        "teks": "Penelitian Berkas",
+        "kode_loket": "PB",
+        "keterangan": "Pemeriksaan kelengkapan dokumen alih kepemilikan"
+      },
+      {
+        "urutan": 6,
+        "teks": "Kasir",
+        "kode_loket": "KAS",
+        "keterangan": "Pembayaran BBN-KB dan PKB atas nama pemilik baru"
+      },
+      {
+        "urutan": 7,
+        "teks": "Penyerahan BPKB + STNK Baru",
+        "kode_loket": "P",
+        "keterangan": "Pengambilan dokumen atas nama pemilik baru"
+      }
+    ]
+  }
+]

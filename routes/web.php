@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Public\BerandaController;
+use App\Http\Controllers\Public\KalkulasiController;
 use App\Http\Controllers\Public\LayananController;
 use App\Http\Controllers\Public\MasukanController;
 use App\Http\Controllers\Admin\AuthController;
@@ -20,21 +21,9 @@ use App\Http\Controllers\Admin\PenggunaController;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/deploy-setup', function () {
-    try {
-        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
-        $mig = \Illuminate\Support\Facades\Artisan::output();
-
-        \Illuminate\Support\Facades\Artisan::call('db:seed', ['--force' => true]);
-        $seed = \Illuminate\Support\Facades\Artisan::output();
-
-        return response("<h2>Setup Database Sukses!</h2><pre>$mig\n$seed</pre><br><a href='/'>Buka Beranda SiDamar</a>");
-    } catch (\Throwable $e) {
-        return response("<h2>Setup Error:</h2><pre>" . $e->getMessage() . "\n\n" . $e->getTraceAsString() . "</pre>", 500);
-    }
-});
-
 Route::get('/', [BerandaController::class, 'index'])->name('beranda');
+Route::get('/estimasi-pajak', [KalkulasiController::class, 'index'])->name('estimasi.index');
+Route::post('/estimasi-pajak', [KalkulasiController::class, 'hitung'])->middleware('throttle:kalkulasi')->name('estimasi.hitung');
 
 Route::prefix('layanan')->name('layanan.')->group(function () {
     Route::get('/', [LayananController::class, 'index'])->name('index');

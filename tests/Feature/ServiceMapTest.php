@@ -92,4 +92,21 @@ class ServiceMapTest extends TestCase
         $response->assertSee(route('masukan.create'));
         $response->assertSeeText('Kritik & Saran');
     }
+
+    public function test_reseeding_keeps_admin_edits_and_does_not_republish_hidden_services(): void
+    {
+        $service = Layanan::where('slug', 'lapor-jual')->firstOrFail();
+        $this->assertSame('MTC', $service->langkah->first()->kode_loket);
+        $this->assertSame('Fotokopi 2x', $service->berkas->first()->fotokopi);
+        $service->update(['terpublikasi' => false]);
+        $service->langkah()->where('urutan', 1)->update(['teks' => 'Arahan pengelola']);
+
+        $this->seed(LayananSeeder::class);
+
+        $this->assertDatabaseCount('layanan', 7);
+        $this->assertDatabaseCount('layanan_langkah', 48);
+        $this->assertDatabaseCount('layanan_berkas', 33);
+        $this->assertFalse($service->fresh()->terpublikasi);
+        $this->assertSame('Arahan pengelola', $service->langkah()->first()->teks);
+    }
 }

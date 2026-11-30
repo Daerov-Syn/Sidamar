@@ -3,6 +3,40 @@
 use Illuminate\Support\Str;
 use Pdo\Mysql;
 
+$mysqlUrl = env('DB_URL', env('DATABASE_URL', env('MYSQL_URL')));
+$mysqlHost = env('DB_HOST', env('MYSQLHOST', '127.0.0.1'));
+$mysqlOptions = static function (?string $url, string $host): array {
+    if (! extension_loaded('pdo_mysql')) {
+        return [];
+    }
+
+    $caPath = env('MYSQL_ATTR_SSL_CA');
+    if ($caPath && is_file($caPath)) {
+        return [Mysql::ATTR_SSL_CA => $caPath];
+    }
+
+    $host = $url ? parse_url($url, PHP_URL_HOST) : $host;
+    if (! $caPath && in_array($host, ['127.0.0.1', 'localhost', '::1', '[::1]'], true)) {
+        return [];
+    }
+
+    $systemBundles = [
+        '/etc/pki/tls/certs/ca-bundle.crt',
+        '/etc/ssl/certs/ca-bundle.crt',
+        '/etc/ssl/certs/ca-certificates.crt',
+        ini_get('openssl.cafile'),
+        ini_get('curl.cainfo'),
+    ];
+
+    foreach ($systemBundles as $bundle) {
+        if ($bundle && is_file($bundle)) {
+            return [Mysql::ATTR_SSL_CA => $bundle];
+        }
+    }
+
+    return $caPath ? [Mysql::ATTR_SSL_CA => $caPath] : [];
+};
+
 return [
 
     /*
@@ -35,8 +69,8 @@ return [
         'sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DB_URL'),
-            'database' => env('DB_CONNECTION') === 'sqlite' && env('DB_DATABASE') && file_exists(env('DB_DATABASE'))
-                ? env('DB_DATABASE')
+            'database' => env('DB_CONNECTION') === 'sqlite'
+                ? env('DB_DATABASE', database_path('database.sqlite'))
                 : database_path('database.sqlite'),
             'prefix' => '',
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
@@ -48,8 +82,8 @@ return [
 
         'mysql' => [
             'driver' => 'mysql',
-            'url' => env('DB_URL', env('DATABASE_URL', env('MYSQL_URL'))),
-            'host' => env('DB_HOST', env('MYSQLHOST', '127.0.0.1')),
+            'url' => $mysqlUrl,
+            'host' => $mysqlHost,
             'port' => env('DB_PORT', env('MYSQLPORT', '3306')),
             'database' => env('DB_DATABASE', env('MYSQLDATABASE', 'sidamar')),
             'username' => env('DB_USERNAME', env('MYSQLUSER', 'root')),
@@ -61,28 +95,7 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? (function () {
-                $caPath = env('MYSQL_ATTR_SSL_CA');
-                if (!$caPath || !file_exists($caPath)) {
-                    $candidates = [
-                        '/etc/pki/tls/certs/ca-bundle.crt',
-                        '/etc/ssl/certs/ca-bundle.crt',
-                        '/etc/ssl/certs/ca-certificates.crt',
-                        ini_get('openssl.cafile'),
-                        ini_get('curl.cainfo'),
-                    ];
-                    $caPath = null;
-                    foreach ($candidates as $cand) {
-                        if ($cand && file_exists($cand)) {
-                            $caPath = $cand;
-                            break;
-                        }
-                    }
-                }
-                return array_filter([
-                    Mysql::ATTR_SSL_CA => $caPath,
-                ]);
-            })() : [],
+            'options' => $mysqlOptions($mysqlUrl, $mysqlHost),
         ],
 
         'mariadb' => [
@@ -100,28 +113,7 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? (function () {
-                $caPath = env('MYSQL_ATTR_SSL_CA');
-                if (!$caPath || !file_exists($caPath)) {
-                    $candidates = [
-                        '/etc/pki/tls/certs/ca-bundle.crt',
-                        '/etc/ssl/certs/ca-bundle.crt',
-                        '/etc/ssl/certs/ca-certificates.crt',
-                        ini_get('openssl.cafile'),
-                        ini_get('curl.cainfo'),
-                    ];
-                    $caPath = null;
-                    foreach ($candidates as $cand) {
-                        if ($cand && file_exists($cand)) {
-                            $caPath = $cand;
-                            break;
-                        }
-                    }
-                }
-                return array_filter([
-                    Mysql::ATTR_SSL_CA => $caPath,
-                ]);
-            })() : [],
+            'options' => $mysqlOptions(env('DB_URL'), env('DB_HOST', '127.0.0.1')),
         ],
 
         'pgsql' => [

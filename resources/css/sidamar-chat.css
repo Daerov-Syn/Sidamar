@@ -1,0 +1,124 @@
+.manyar-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #0b4da2;
+    padding-block: clamp(2rem, 3.7vw, 3.75rem);
+}
+
+.manyar-hero-photo, .manyar-hero::before {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+}
+
+.manyar-hero-photo {
+    z-index: -2;
+    width: 82%;
+    left: auto;
+    object-fit: cover;
+    object-position: 50% 49%;
+}
+
+.manyar-hero::before {
+    content: "";
+    z-index: -1;
+    background: linear-gradient(90deg, #083974 8%, #0a4087 18%, #0a4087f5 26%, #0a4287e0 39%, #103e7594 54%, #12365a24 71%, #102e5b50);
+}
+
+.hero-info {
+    @apply flex items-center gap-2 rounded-xl border border-white/20 bg-[#083b79]/85 px-3 py-2 shadow-sm;
+}
+
+.sidamar-launcher {
+    display: grid;
+    justify-items: center;
+    width: clamp(14rem, 23vw, 22rem);
+    cursor: pointer;
+    border-radius: 1.25rem;
+}
+
+.sidamar-mascot {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 5px 6px #06255755);
+    transform-origin: 50% 90%;
+}
+
+.sidamar-chat-label {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/50 bg-[#fff0ab] px-4 py-2 text-sm font-extrabold text-[#103866] shadow-lg;
+    white-space: nowrap;
+}
+
+.sidamar-launcher:is(:hover, :focus-visible, :active) .sidamar-chat-label { background: #fff8d4; }
+.sidamar-launcher:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .sidamar-mascot { animation: sidamar-greet 2.4s ease-in-out 2; }
+    .sidamar-launcher { transition: transform 180ms ease; }
+    .sidamar-launcher:is(:hover, :focus-visible) { transform: translateY(-3px) rotate(-1deg); }
+    .sidamar-launcher:active { transform: scale(.97); }
+    @keyframes sidamar-greet {
+        50% { transform: translateY(-4px) rotate(1.4deg); }
+    }
+}
+
+.sidamar-dialog {
+    position: fixed;
+    inset: auto max(1rem, calc((100vw - 1400px) / 2)) 1rem auto;
+    margin: 0;
+    width: min(26rem, calc(100% - 2rem));
+    height: min(37rem, calc(100dvh - 2rem));
+    max-height: none;
+    max-width: none;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    color: #132d48;
+    background: white;
+    box-shadow: 0 24px 70px #08265244;
+}
+
+.sidamar-dialog[open] { display: flex; flex-direction: column; }
+.sidamar-dialog::backdrop { background: #051d39a1; }
+html:has(.sidamar-dialog[open]) { overflow: hidden; }
+.sidamar-dialog :focus-visible { outline: 3px solid #2d7ccb; outline-offset: 2px; }
+.sidamar-dialog button[autofocus]:focus-visible { outline-color: white; }
+.sidamar-choice {
+    @apply rounded-xl border border-blue-200 bg-white px-3 py-2.5 text-left text-sm font-semibold text-[#0b4da2] hover:bg-blue-50;
+    min-height: 44px;
+}
+.sidamar-bubble {
+    @apply w-fit max-w-full rounded-2xl rounded-tl-sm border border-slate-200 bg-white px-3.5 py-2.5 text-sm leading-relaxed;
+    overflow-wrap: anywhere;
+}
+.sidamar-bubble-user {
+    @apply ml-auto rounded-2xl rounded-tr-sm border-transparent bg-[#0b4da2] text-left text-white;
+}
+
+@media (max-width: 767px) {
+    .manyar-hero { padding-block: 1.75rem 1rem; }
+    .manyar-hero-photo {
+        inset: auto 0 0;
+        width: 100%;
+        height: 46%;
+        object-position: 48% 54%;
+        mask-image: linear-gradient(to bottom, transparent, black 24%);
+    }
+    .manyar-hero::before {
+        background: linear-gradient(180deg, #0a428a 25%, #0a428af7 37%, #0a428aba 54%, #073b6d30 75%, #082f5780);
+    }
+    .sidamar-launcher { margin-top: 2rem; width: clamp(9rem, 32vw, 12rem); }
+    .sidamar-chat-label { padding: .45rem .75rem; font-size: .8rem; }
+}
+
+@media (max-width: 520px) {
+    .sidamar-dialog {
+        inset: auto 0 0;
+        width: 100%;
+        height: min(42rem, 95dvh);
+        border-radius: 1.25rem 1.25rem 0 0;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    .hero-info { padding: .5rem; gap: .375rem; }
+    .hero-info > :first-child { width: 1.75rem; height: 1.75rem; }
+}
