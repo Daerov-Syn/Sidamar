@@ -1,10 +1,12 @@
 import Alpine from '@alpinejs/csp';
 import serviceMap from './service-map';
 import serviceDetail from './service-detail';
+import sidamarChat from './sidamar-chat';
 
 window.Alpine = Alpine;
 Alpine.data('serviceMap', serviceMap);
 Alpine.data('serviceDetail', serviceDetail);
+Alpine.data('sidamarChat', sidamarChat);
 Alpine.start();
 
 document.addEventListener('DOMContentLoaded', () => {

@@ -8,7 +8,7 @@ use App\Models\Admin;
 use App\Services\OtpService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Http\RedirectResponse;
 
 class AuthController extends Controller
 {
@@ -22,8 +22,9 @@ class AuthController extends Controller
         return view('admin.auth.login');
     }
 
-    public function login(AdminLoginRequest $request)
+    public function login(AdminLoginRequest $request): RedirectResponse
     {
+        $request->session()->forget('otp_admin_id');
         $admin = Admin::where('username', $request->input('username'))->first();
 
         if (! $admin || ! Hash::check($request->input('password'), $admin->password)) {

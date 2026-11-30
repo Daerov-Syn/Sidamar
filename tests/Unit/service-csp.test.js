@@ -9,6 +9,7 @@ test('service page expressions are accepted by the installed CSP parser', () => 
     const views = [
         '../../resources/views/public/layanan-detail.blade.php',
         '../../resources/views/components/service-map.blade.php',
+        '../../resources/views/components/sidamar-chat.blade.php',
         '../../resources/views/layouts/public.blade.php',
         '../../resources/views/layouts/admin.blade.php',
         '../../resources/views/components/star-rating.blade.php',

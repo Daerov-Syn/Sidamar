@@ -4,11 +4,12 @@
 
 @section('content')
 {{-- Hero Section --}}
-<section class="bg-[#0B4DA2] text-white pt-8 pb-14 overflow-hidden">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<section class="manyar-hero text-white">
+    <img class="manyar-hero-photo" src="{{ asset('images/samsat-manyar.webp') }}" width="1360" height="1020" alt="" fetchpriority="high">
+    <div class="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-center">
             {{-- Left column --}}
-            <div class="lg:col-span-7 space-y-5">
+            <div class="md:col-span-7 space-y-5">
                 {{-- Self-Service Badge --}}
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-900/50 border border-blue-400/30 text-xs font-medium text-blue-100 shadow-sm backdrop-blur-sm">
                     <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -18,20 +19,22 @@
                 </div>
 
                 {{-- Headline --}}
-                <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white leading-tight tracking-tight">
+                <h1 class="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-white leading-tight tracking-tight">
                     Informasi Persyaratan &<br class="hidden sm:inline">
                     Alur Layanan Mandiri
                 </h1>
 
                 {{-- Subtitle --}}
-                <p class="text-blue-100/90 text-sm sm:text-base max-w-xl leading-relaxed">
+                <p class="text-blue-50 text-sm sm:text-base max-w-xl leading-relaxed">
                     Cari tahu dokumen yang perlu disiapkan dan urutan loket yang harus dilalui sebelum datang ke SAMSAT Surabaya Timur.
                 </p>
 
+                <a href="{{ route('estimasi.index') }}" class="inline-flex min-h-11 items-center gap-3 rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#0B4DA2] hover:bg-blue-50">Hitung estimasi pajak kendaraan <span aria-hidden="true">&rarr;</span></a>
+
                 {{-- Info Badges --}}
-                <div class="flex flex-wrap items-center gap-3 pt-2">
+                <div class="flex flex-wrap items-center gap-2 pt-1">
                     {{-- Clock / Schedule --}}
-                    <div class="flex items-center gap-3 bg-blue-900/40 border border-blue-400/20 rounded-2xl px-4 py-2.5 backdrop-blur-sm shadow-sm">
+                    <div class="hero-info">
                         <div class="w-9 h-9 rounded-xl bg-blue-800/80 flex items-center justify-center text-blue-200 shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -39,12 +42,12 @@
                         </div>
                         <div>
                             <span class="block text-[11px] text-blue-200 leading-tight">Senin–Sabtu</span>
-                            <span class="block text-xs sm:text-sm font-bold text-white leading-tight mt-0.5">08.00–14.00 WIB</span>
+                            <span class="block text-xs sm:text-sm font-bold text-white leading-tight mt-0.5">Mulai 08.00 WIB</span>
                         </div>
                     </div>
 
                     {{-- Map Pin / Location --}}
-                    <div class="flex items-center gap-3 bg-blue-900/40 border border-blue-400/20 rounded-2xl px-4 py-2.5 backdrop-blur-sm shadow-sm">
+                    <div class="hero-info">
                         <div class="w-9 h-9 rounded-xl bg-blue-800/80 flex items-center justify-center text-blue-200 shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
@@ -59,15 +62,7 @@
                 </div>
             </div>
 
-            {{-- Right column: Mascot Graphic matching mockup --}}
-            <div class="lg:col-span-5 flex justify-center lg:justify-end mt-4 lg:mt-0">
-                <div class="relative w-72 sm:w-80 md:w-96 lg:w-[420px] select-none">
-                    <img src="{{ asset('images/hero-mascot-transparent.png') }}"
-                         alt="Maskot SiDamar Samsat Manyar"
-                         class="w-full h-auto object-contain drop-shadow-md"
-                         loading="eager">
-                </div>
-            </div>
+            <x-sidamar-chat :layanan="$layanan" />
         </div>
     </div>
 </section>

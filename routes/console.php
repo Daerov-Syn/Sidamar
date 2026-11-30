@@ -3,6 +3,22 @@
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 
+Artisan::command('app:prepare-vercel', function (): int {
+    if (getenv('VERCEL_ENV') !== 'production' || getenv('VERCEL_PROJECT_ID') !== 'prj_kWzpYOC8WA1qVuAs58bZgYns0fyD') {
+        $this->info('Skipping database setup outside the sidam-ar production deployment.');
+
+        return 0;
+    }
+
+    if (config('database.default') === 'sqlite') {
+        $this->error('Configure a persistent production database before deploying SiDamar.');
+
+        return 1;
+    }
+
+    return $this->call('migrate', ['--force' => true]);
+})->purpose('Apply pending migrations to the production SiDamar catalog');
+
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');

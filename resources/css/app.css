@@ -2,6 +2,7 @@
 
 @import "tailwindcss";
 @import "./service-map.css";
+@import "./sidamar-chat.css";
 @config "../../tailwind.config.js";
 
 @layer base {

@@ -2,7 +2,7 @@
 <html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
     <meta name="description" content="SiDamar - Informasi Panduan Layanan SAMSAT Manyar Surabaya Timur">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -71,6 +71,7 @@
                            class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-200 {{ request()->routeIs('beranda') ? 'bg-white text-[#0B4DA2] font-bold shadow-sm' : 'text-blue-100 hover:text-white hover:bg-white/15 font-semibold' }}">
                             Beranda
                         </a>
+                        <a href="{{ route('estimasi.index') }}" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold {{ request()->routeIs('estimasi.*') ? 'bg-white text-[#0B4DA2]' : 'text-blue-100 hover:bg-white/15' }}">Estimasi Pajak</a>
                         <a href="{{ route('masukan.create') }}"
                            class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-200 {{ request()->routeIs('masukan.*') ? 'bg-white text-[#0B4DA2] font-bold shadow-sm' : 'text-blue-100 hover:text-white hover:bg-white/15 font-semibold' }}">
                             Kritik &amp; Saran
@@ -104,6 +105,7 @@
                    class="block px-3 py-2 rounded-lg text-sm transition-all duration-200 {{ request()->routeIs('beranda') ? 'bg-white text-[#0B4DA2] font-bold shadow-sm' : 'text-white hover:bg-white/10' }}">
                     Beranda
                 </a>
+                <a href="{{ route('estimasi.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('estimasi.*') ? 'bg-white text-[#0B4DA2]' : 'text-white hover:bg-white/10' }}">Estimasi Pajak</a>
                 <a href="{{ route('masukan.create') }}"
                    class="block px-3 py-2 rounded-lg text-sm transition-all duration-200 {{ request()->routeIs('masukan.*') ? 'bg-white text-[#0B4DA2] font-bold shadow-sm' : 'text-white hover:bg-white/10' }}">
                     Kritik &amp; Saran
