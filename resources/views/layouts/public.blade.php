@@ -145,10 +145,15 @@
                 {{-- Column 2: Kontak --}}
                 <div>
                     <h4 class="text-xs font-bold tracking-wider text-blue-200 uppercase mb-3">KONTAK</h4>
-                    <div class="space-y-1.5 text-xs text-blue-100">
-                        <p>Jl. Manyar Kertoarjo No. 1, Surabaya Timur</p>
-                        <p>+62 812-4690-7164</p>
-                        <p>samsatmanyar@gmail.com</p>
+                    <div class="flex flex-col items-start gap-1.5 text-xs text-blue-100 underline underline-offset-2">
+                        <x-samsat-location-link class="hover:text-white">Jl. Manyar Kertoarjo No. 1, Surabaya Timur</x-samsat-location-link>
+                        <a href="tel:+6281246907164" class="hover:text-white">+62 812-4690-7164</a>
+                        <a href="mailto:samsatmanyar@gmail.com" class="hover:text-white">samsatmanyar@gmail.com</a>
+                    </div>
+                    <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-blue-100 underline underline-offset-2">
+                        <a href="https://www.instagram.com/samsat_manyar/" target="_blank" rel="noopener noreferrer" class="hover:text-white">Instagram</a>
+                        <a href="https://www.facebook.com/SamsatManyarSurabayaTimur/" target="_blank" rel="noopener noreferrer" class="hover:text-white">Facebook</a>
+                        <a href="https://twitter.com/samsatmanyar" target="_blank" rel="noopener noreferrer" class="hover:text-white">X (Twitter)</a>
                     </div>
                 </div>
 
@@ -169,7 +174,7 @@
                     &copy; {{ date('Y') }} KB SAMSAT Surabaya Timur · Dinas Pendapatan Provinsi Jawa Timur
                 </div>
                 <div>
-                    <a href="https://samsatsurabayatimur.dipendajatim.go.id" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">
+                    <a href="https://samsatsurabayatimur.dipendajatim.go.id" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-white transition">
                         samsatsurabayatimur.dipendajatim.go.id
                     </a>
                 </div>

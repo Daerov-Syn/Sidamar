@@ -47,7 +47,7 @@
                     </div>
 
                     {{-- Map Pin / Location --}}
-                    <div class="hero-info">
+                    <x-samsat-location-link class="hero-info hover:border-white/60 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                         <div class="w-9 h-9 rounded-xl bg-blue-800/80 flex items-center justify-center text-blue-200 shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
@@ -58,7 +58,8 @@
                             <span class="block text-[11px] text-blue-200 leading-tight">Jl. Manyar Kertoarjo No. 1</span>
                             <span class="block text-xs sm:text-sm font-bold text-white leading-tight mt-0.5">Surabaya Timur</span>
                         </div>
-                    </div>
+                        <span class="text-blue-200" aria-hidden="true">↗</span>
+                    </x-samsat-location-link>
                 </div>
             </div>
 

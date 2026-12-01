@@ -80,12 +80,18 @@ export function interpret(question, catalog, context = {}) {
             query = query.replace(' ' + name + ' ', ' ');
         }
     }
-    if (matched.length > 1) { return { topic: 'choose', services: matched }; }
+    const fullQuestion = normalize(question);
+    const explanation = /\b(apa itu|apa arti|maksudnya|jelaskan|beda|bedanya|perbedaan|bandingkan|perbandingan|mengapa|kenapa)\b/.test(fullQuestion);
+    if (/\b(libur|lebaran|tanggal merah|jadwal khusus|besok|hari ini|tanggal \d+)\b/.test(fullQuestion)
+        && /\b(buka|tutup|jam|jadwal|layanan|pelayanan)\b/.test(fullQuestion)) {
+        return { topic: 'unknown', service: matched[0] };
+    }
+    if (matched.length > 1 && !explanation) { return { topic: 'choose', services: matched }; }
 
     const selected = matched[0];
     const followup = /^(?:(?:dan|kalau|lalu|terus|apa|saja|bagaimana|untuk) )*(?:alur|langkah|loket|proses|syarat|persyaratan|berkas|dokumen)(?:nya)?(?: (?:apa|saja|bagaimana|gimana|itu))*$/.test(query.trim());
     const service = selected || (followup ? context.service : null);
-    if (selected && !terms(query).size) {
+    if (selected && !explanation && !terms(query).size) {
         return { topic: context.pending || 'documents', service };
     }
 
@@ -98,11 +104,24 @@ export function interpret(question, catalog, context = {}) {
             return { text, value: item.a };
         }))(query);
         if (faq.score >= .75) { return { topic: 'faq', answer: faq.value, service: faqService }; }
+    } else {
+        for (const candidate of catalog) {
+            const faq = candidate.faqs?.find(entry => normalize(entry.q) === fullQuestion);
+            if (faq) { return { topic: 'faq', answer: faq.a, service: candidate }; }
+        }
     }
 
+    if (explanation || /\b(pemutihan|libur|lebaran|tanggal merah|jadwal khusus|luar provinsi)\b/.test(fullQuestion)) {
+        return { topic: 'unknown', service };
+    }
+    const estimate = /\b((meng)?hitung(kan)?|estimasi|simulasi|kalkulator)\b/.test(fullQuestion)
+        || /\bberapa\b.*\b(pajak|pkb)\b.*\b(saya|sya|motor|mobil)\b/.test(fullQuestion);
+    if (estimate && /\b(pajak|pkb|opsen|kalkulator|estimasi)\b/.test(fullQuestion)) {
+        return { topic: 'tax', service };
+    }
     const intent = classify(query);
     const topic = intent.score >= .3 ? intent.value : 'unknown';
-    if (topic === 'tax' && !/\b(pajak|pkb|opsen|dpp|tunggakan|kalkulator|estimasi)\b/.test(query)) {
+    if (topic === 'tax') {
         return { topic: 'unknown', service };
     }
     if (/\b(berapa lama|durasi|lama proses|biaya|tarif)\b/.test(query) && topic !== 'tax') {
