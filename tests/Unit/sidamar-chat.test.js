@@ -20,6 +20,8 @@ test('questions, service aliases and follow-ups use published services', () => {
     assert.equal(interpret('Apakah ada beasiswa?', catalog).topic, 'unknown');
     assert.equal(interpret('Berapa biaya Lapor Jual?', catalog).topic, 'unknown');
     assert.equal(interpret('Bagaimana jika STNK hanya rusak atau robek?', catalog, { service: duplicate }).answer, duplicate.faqs[0].a);
+    assert.equal(interpret(duplicate.faqs[0].q, catalog).answer, duplicate.faqs[0].a);
+    assert.equal(interpret('Besok SAMSAT Manyar buka?', catalog).topic, 'unknown');
 });
 
 test('document qualifiers and step order come from the service record, including older records', () => {
@@ -29,6 +31,45 @@ test('document qualifiers and step order come from the service record, including
     };
     assert.deepEqual(serviceLines(records, 'documents'), ['• Berkas A · Bawa yang asli · 2 salinan · Jika diwakilkan', '• Berkas lama']);
     assert.deepEqual(serviceLines(records, 'steps'), ['1. Tahap kedua · B', '2. Tahap berikutnya · Arahan pengelola']);
+});
+
+test('the chat answers from the guide, asks Gemini with context, and opens the calculator only for estimates', async (t) => {
+    const chat = sidamarChat();
+    chat.catalog = catalog;
+    chat.chatUrl = '/api/v1/chat';
+    chat.$nextTick = () => {};
+    const requests = [];
+    const fetch = t.mock.method(globalThis, 'fetch', async (url, options) => {
+        if (url === sale.api) {
+            return Response.json({ data: { nama: sale.name, berkas: [{ teks: 'Dokumen dari database' }] } });
+        }
+        assert.equal(url, chat.chatUrl);
+        requests.push(JSON.parse(options.body));
+        return Response.json({ data: { text: 'Penjelasan dari Gemini.', link: null } });
+    });
+
+    await chat.ask('Apa syarat lapor jual?');
+    assert.match(chat.messages.at(-1).text, /Dokumen dari database/);
+    assert.equal(requests.length, 0);
+    await chat.ask('Apa itu opsen PKB?');
+    assert.equal(chat.showEstimate, false);
+    assert.equal(chat.messages.at(-1).text, 'Penjelasan dari Gemini.');
+    await chat.ask('Kalau kendaraan saya dari luar provinsi?');
+    assert.deepEqual(requests[1].history.at(-1), { question: 'Apa itu opsen PKB?', answer: 'Penjelasan dari Gemini.' });
+    await chat.ask('Apa bedanya lapor jual dan STNK duplikat?');
+    assert.equal(requests[2].history.length, 2);
+    await chat.ask('Hitungkan estimasi pajak motor saya');
+    assert.equal(chat.showEstimate, true);
+    assert.equal(fetch.mock.callCount(), 4);
+
+    fetch.mock.mockImplementation(async () => new Response(null, { status: 503 }));
+    await chat.ask('Apa itu PKB?');
+    assert.match(chat.messages.at(-1).text, /AI sedang tidak tersedia/);
+    assert.equal(chat.messages.at(-1).link.url.startsWith('tel:'), true);
+    await chat.ask('Jam berapa SAMSAT Manyar buka?');
+    assert.match(chat.messages.at(-1).text, /08\.00 WIB/);
+    assert.equal(chat.busy, false);
+    assert.equal(fetch.mock.callCount(), 5);
 });
 
 test('absent records, request failures and identities get no invented answers', async (t) => {
@@ -43,6 +84,10 @@ test('absent records, request failures and identities get no invented answers', 
     assert.match(chat.messages.at(-1).text, /konfirmasi ke petugas/);
     await chat.ask('NIK 1234567812345678');
     assert.doesNotMatch(JSON.stringify(chat.messages), /1234567812345678/);
+    await chat.ask('Hitungkan pajak motor L 1234 XY');
+    assert.match(chat.messages.at(-1).text, /tanpa data pribadi/);
+    assert.equal(chat.showEstimate, false);
+    assert.doesNotMatch(JSON.stringify(chat.messages), /1234 XY/);
     assert.equal(fetch.mock.callCount(), 2);
 });
 

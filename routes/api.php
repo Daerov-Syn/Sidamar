@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\JenisKendaraanController;
 use App\Http\Controllers\Api\V1\PromoController;
 use App\Http\Controllers\Api\V1\LayananController;
 use App\Http\Controllers\Api\V1\MasukanController;
+use App\Http\Controllers\Api\V1\ChatController;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,6 +15,10 @@ use App\Http\Controllers\Api\V1\MasukanController;
 */
 
 Route::prefix('v1')->name('api.v1.')->group(function () {
+
+    Route::post('/chat', ChatController::class)
+        ->middleware('throttle:chat')
+        ->name('chat');
 
     // Kalkulasi estimasi PKB
     Route::post('/kalkulasi', [KalkulasiController::class, 'hitung'])

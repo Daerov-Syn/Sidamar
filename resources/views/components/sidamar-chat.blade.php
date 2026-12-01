@@ -13,6 +13,7 @@
 @endphp
 
 <div x-data="sidamarChat" data-catalog="{{ $catalog->toJson() }}"
+     data-chat="{{ route('api.v1.chat', [], false) }}"
      data-estimate="{{ route('estimasi.index', [], false) }}" data-calculate="{{ route('api.v1.kalkulasi', [], false) }}"
      class="md:col-span-5 flex justify-end">
     <button type="button" class="sidamar-launcher" x-ref="launcher" x-on:click="openChat"
@@ -85,7 +86,7 @@
                 <p class="text-xs text-slate-600">Periode simulasi {{ date('d/m/Y', strtotime(KalkulasiService::MULAI)) }} – {{ date('d/m/Y', strtotime(KalkulasiService::AKHIR)) }}.</p>
                 <button type="submit" class="btn-primary" :disabled="busy">Hitung estimasi</button>
             </form>
-            <p role="status" class="mt-2 text-sm text-slate-600" x-text="busy ? 'Memeriksa panduan…' : ''"></p>
+            <p role="status" class="mt-2 text-sm text-slate-600" x-text="busy ? 'Menyiapkan jawaban…' : ''"></p>
         </div>
         <form x-on:submit.prevent="send" class="shrink-0 bg-white border-t border-slate-200 p-3">
             <div class="flex items-center gap-2">
@@ -99,7 +100,7 @@
                     </svg>
                 </button>
             </div>
-            <p class="mt-2 px-1 text-[11px] text-slate-600">Cukup tulis pertanyaan umum. Simpan NIK dan data pribadi Anda.</p>
+            <p class="mt-2 px-1 text-[11px] text-slate-600">Pertanyaan umum dan konteks singkat dapat diproses oleh Google Gemini. Simpan NIK, nomor kendaraan, dan data pembayaran Anda.</p>
         </form>
     </dialog>
 </div>

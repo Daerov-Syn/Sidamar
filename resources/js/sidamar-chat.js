@@ -1,7 +1,10 @@
 import { interpret, serviceLines } from './sidamar-knowledge.js';
+import privatePatterns from '../chat-private-patterns.json' with { type: 'json' };
+
+const privateData = privatePatterns.map(pattern => new RegExp(pattern, 'iu'));
 
 const officer = { label: 'Telepon petugas · +62 812-4690-7164', url: 'tel:+6281246907164' };
-const unavailable = 'Saya belum menemukan jawaban untuk pertanyaan itu di panduan SiDamar. Silakan konfirmasi ke petugas SAMSAT Manyar.';
+const unavailable = 'Jawaban AI sedang tidak tersedia. Anda tetap bisa membuka panduan layanan, menggunakan kalkulator, atau menghubungi petugas.';
 const rupiah = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 });
 
 async function publicData(url, options = {}) {
@@ -16,17 +19,18 @@ export default function sidamarChat() {
     return {
         catalog: [], messages: [], examples: [], choices: [],
         context: {}, draft: '', busy: false, showEstimate: false, vehicle: '', paymentDate: '',
-        estimateUrl: '', calculateUrl: '', scrollArea: null,
+        estimateUrl: '', calculateUrl: '', chatUrl: '', history: [], scrollArea: null,
 
         init() {
             this.catalog = JSON.parse(this.$el.dataset.catalog);
+            this.chatUrl = this.$el.dataset.chat;
             this.estimateUrl = this.$el.dataset.estimate;
             this.calculateUrl = this.$el.dataset.calculate;
             this.scrollArea = this.$el.querySelector('[x-ref="scrollArea"]');
             const first = this.catalog.find(service => service.slug === 'lapor-jual') || this.catalog[0];
             this.examples = [
                 ...(first ? ['Apa syarat ' + first.name + '?', 'Bagaimana alur ' + first.name + '?'] : []),
-                'Jam berapa SAMSAT Manyar buka?', 'Di mana alamat kantornya?', 'Bagaimana cara menghitung estimasi pajak?',
+                'Jam berapa SAMSAT Manyar buka?', 'Apa itu opsen PKB?', 'Bagaimana cara menghitung estimasi pajak?',
             ];
         },
         openChat() { this.$refs.dialog.showModal(); },
@@ -39,7 +43,12 @@ export default function sidamarChat() {
             this.draft = '';
             return this.ask(question);
         },
-        reply(text, link = null) {
+        reply(text, link = null, remember = true) {
+            const last = this.messages.at(-1);
+            if (remember && last?.user) {
+                const excerpt = text.replace('+62 812-4690-7164', 'nomor kontak SAMSAT Manyar').slice(0, 700);
+                this.history = [...this.history, { question: last.text, answer: excerpt }].slice(-2);
+            }
             this.messages.push({ text, link, user: false });
             this.$nextTick(() => {
                 const area = this.scrollArea;
@@ -60,8 +69,9 @@ export default function sidamarChat() {
             if (this.busy || !question.trim()) { return; }
             this.choices = [];
             this.showEstimate = false;
-            if (/\d(?:[\s-]?\d){15}|[\w.+-]+@[\w.-]+\.\w+/.test(question)) {
-                this.reply('Silakan tulis kembali pertanyaan Anda tanpa nomor identitas atau alamat email.');
+            const normalized = question.normalize('NFKC').replace(/\p{Cf}/gu, '');
+            if (privateData.some(pattern => pattern.test(normalized))) {
+                this.reply('Silakan tulis ulang pertanyaan tanpa data pribadi seperti NIK, pelat, rangka, OTP, atau data pembayaran.', null, false);
                 return;
             }
             this.messages.push({ text: question, user: true, link: null });
@@ -115,7 +125,34 @@ export default function sidamarChat() {
                         { label: 'Buka kalkulator lengkap', url: this.estimateUrl });
                     break;
                 default:
-                    this.reply(unavailable, officer);
+                    await this.askGemini(question, service);
+            }
+        },
+        async askGemini(question, service) {
+            this.busy = true;
+            try {
+                const response = await fetch(this.chatUrl, {
+                    method: 'POST',
+                    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question, history: this.history, service: service?.slug }),
+                    signal: AbortSignal.timeout(20000),
+                });
+                if (response.status === 422) {
+                    const result = await response.json();
+                    if (result.error?.code === 'PRIVATE_DATA') {
+                        this.history = [];
+                        this.messages.pop();
+                        this.reply(result.error.message, null, false);
+                        return;
+                    }
+                }
+                if (!response.ok) { throw new Error('AI tidak tersedia'); }
+                const { data } = await response.json();
+                this.reply(data.text, data.link);
+            } catch {
+                this.reply(unavailable, officer, false);
+            } finally {
+                this.busy = false;
             }
         },
         async estimate() {

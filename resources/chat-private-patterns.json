@@ -1,0 +1,10 @@
+[
+    "[\\w.+-]+@[\\w.-]+\\.\\w+",
+    "\\d(?:[\\s./-]*\\d){8,}",
+    "\\b(?=[a-z\\d]*[a-z])(?=[a-z\\d]*\\d)[a-z\\d]{17}\\b",
+    "\\b(?:[abdefghklnprstwz]|aa|ab|ad|ae|ag|ba|bb|bd|be|bg|bh|bk|bl|bm|bn|bp|da|db|dc|dd|de|dg|dh|dk|dl|dm|dn|dp|dr|dt|dw|ea|eb|ed|kb|kh|kt|ku|pa|pb|py)\\s*[-.]?\\s*\\d{1,4}(?:\\s*[-.]?\\s*[a-z]{1,3})?\\b",
+    "\\b(?:nik|nopol|nomor (?:pelat|plat|kartu)|rangka|vin|otp|pin|cvv|cvc|rekening|rek|kartu (?:kredit|debit)|virtual account|kode verifikasi)\\b[^\\n\\d]{0,32}\\d(?:[\\s.-]*\\d){2,}",
+    "\\b\\d{3,8}\\b.{0,16}\\b(?:otp|pin|cvv|cvc|rekening)\\b",
+    "(?<!\\d)\\d{5,8}(?!\\d)",
+    "^\\s*\\d{4}\\s*$"
+]
