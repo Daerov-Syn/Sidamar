@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Layanan extends Model
 {
+    public const CACHE_RINGKASAN_BERANDA = 'layanan:ringkasan-beranda:v1';
+
     protected $table = 'layanan';
 
     protected $fillable = ['slug', 'nama', 'deskripsi', 'kategori_id', 'warna', 'terpublikasi'];
