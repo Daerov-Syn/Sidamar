@@ -30,7 +30,7 @@ export default function sidamarChat() {
             const first = this.catalog.find(service => service.slug === 'lapor-jual') || this.catalog[0];
             this.examples = [
                 ...(first ? ['Apa syarat ' + first.name + '?', 'Bagaimana alur ' + first.name + '?'] : []),
-                'Jam berapa SAMSAT Manyar buka?', 'Apa itu opsen PKB?', 'Bagaimana cara menghitung estimasi pajak?',
+                'Jam berapa SAMSAT Manyar buka?', 'Bagaimana cara menghitung estimasi pajak?', 'Mengapa hutan mangrove penting?',
             ];
         },
         openChat() { this.$refs.dialog.showModal(); },
@@ -43,13 +43,13 @@ export default function sidamarChat() {
             this.draft = '';
             return this.ask(question);
         },
-        reply(text, link = null, remember = true) {
+        reply(text, link = null, remember = true, sources = []) {
             const last = this.messages.at(-1);
             if (remember && last?.user) {
                 const excerpt = text.replace('+62 812-4690-7164', 'nomor kontak SAMSAT Manyar').slice(0, 700);
                 this.history = [...this.history, { question: last.text, answer: excerpt }].slice(-2);
             }
-            this.messages.push({ text, link, user: false });
+            this.messages.push({ text, link, sources, user: false });
             this.$nextTick(() => {
                 const area = this.scrollArea;
                 const last = area.querySelector('[role="log"]').lastElementChild;
@@ -74,7 +74,7 @@ export default function sidamarChat() {
                 this.reply('Silakan tulis ulang pertanyaan tanpa data pribadi seperti NIK, pelat, rangka, OTP, atau data pembayaran.', null, false);
                 return;
             }
-            this.messages.push({ text: question, user: true, link: null });
+            this.messages.push({ text: question, user: true, link: null, sources: [] });
             const { topic, service, services, answer } = interpret(question, this.catalog, this.context);
             this.context = {};
             if (topic === 'choose') { this.choose(services, null); return; }
@@ -135,7 +135,7 @@ export default function sidamarChat() {
                     method: 'POST',
                     headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
                     body: JSON.stringify({ question, history: this.history, service: service?.slug }),
-                    signal: AbortSignal.timeout(20000),
+                    signal: AbortSignal.timeout(25000),
                 });
                 if (response.status === 422) {
                     const result = await response.json();
@@ -148,7 +148,7 @@ export default function sidamarChat() {
                 }
                 if (!response.ok) { throw new Error('AI tidak tersedia'); }
                 const { data } = await response.json();
-                this.reply(data.text, data.link);
+                this.reply(data.text, data.link, true, data.sources);
             } catch {
                 this.reply(unavailable, officer, false);
             } finally {

@@ -18,6 +18,9 @@ test('questions, service aliases and follow-ups use published services', () => {
     assert.deepEqual(interpret('Apa saja dokumennya?', catalog, { service: sale }), { topic: 'documents', service: sale });
     assert.equal(interpret('Syarat STNK hilang?', [sale], { service: sale }).service, null);
     assert.equal(interpret('Apakah ada beasiswa?', catalog).topic, 'unknown');
+    assert.equal(interpret('Jam berapa Museum Nasional buka?', catalog).topic, 'unknown');
+    assert.equal(interpret('Apa syarat membuat paspor?', catalog).topic, 'unknown');
+    assert.equal(interpret('Hitung estimasi biaya renovasi', catalog).topic, 'unknown');
     assert.equal(interpret('Berapa biaya Lapor Jual?', catalog).topic, 'unknown');
     assert.equal(interpret('Bagaimana jika STNK hanya rusak atau robek?', catalog, { service: duplicate }).answer, duplicate.faqs[0].a);
     assert.equal(interpret(duplicate.faqs[0].q, catalog).answer, duplicate.faqs[0].a);

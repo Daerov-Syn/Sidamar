@@ -104,4 +104,56 @@ class GeminiChatTest extends TestCase
             return str_contains($context, '2026-10-01') && str_contains($context, '2026-11-30') && str_contains($context, '2026-12-01');
         });
     }
+
+    public function test_general_answer_uses_live_extracts_and_links_to_multiple_publishers(): void
+    {
+        Http::fake([
+            'id.wikipedia.org/*' => Http::response(['query' => ['pages' => [
+                ['title' => 'Bakau', 'extract' => 'Bakau tumbuh di zona pasang surut.', 'index' => 1],
+            ]]]),
+            'news.google.com/*' => Http::response('<rss><channel>
+                <item><title>Rehabilitasi mangrove</title><source>Media A</source><link>https://news.google.com/rss/articles/abc</link></item>
+                <item><title>Berita kedua</title><source>Media B</source><link>https://news.google.com/rss/articles/def</link></item>
+                <item><title>Invalid</title><source>Media C</source><link>javascript:alert(1)</link></item>
+                </channel></rss>'),
+            'generativelanguage.googleapis.com/*' => Http::response(['candidates' => [
+                ['finishReason' => 'STOP', 'content' => ['parts' => [['text' => 'Bakau tumbuh di zona pasang surut [1].']]]],
+            ]]),
+        ]);
+        $this->postJson('/api/v1/chat', ['question' => 'Mengapa hutan mangrove penting?'])
+            ->assertOk()->assertJsonCount(3, 'data.sources')->assertJsonPath('data.link', null)
+            ->assertJsonPath('data.sources.0.url', 'https://id.wikipedia.org/wiki/Bakau')
+            ->assertJsonPath('data.sources.2.label', 'Berita kedua');
+        Http::assertSent(fn (Request $request): bool => str_contains($request->url(), 'generateContent')
+            && str_contains($request['contents'][0]['parts'][1]['text'], 'Bakau tumbuh')
+            && str_contains($request['contents'][0]['parts'][1]['text'], '[3] Berita kedua'));
+        Http::assertNotSent(fn (Request $request): bool => ! str_contains($request->url(), 'generativelanguage.googleapis.com') && $request->hasHeader('x-goog-api-key'));
+    }
+
+    public function test_search_failures_do_not_imply_that_an_answer_was_verified(): void
+    {
+        Http::fake([
+            'id.wikipedia.org/*' => Http::failedConnection(),
+            'news.google.com/*' => Http::response('unavailable', 503),
+            'generativelanguage.googleapis.com/*' => Http::response(['candidates' => [
+                ['finishReason' => 'STOP', 'content' => ['parts' => [['text' => 'Jawaban umum.']]]],
+            ]]),
+        ]);
+        $this->postJson('/api/v1/chat', ['question' => 'Apa itu fotosintesis?'])
+            ->assertOk()->assertJsonCount(0, 'data.sources')->assertSee('Penelusuran belum menemukan sumber');
+    }
+
+    public function test_readable_search_results_survive_a_gemini_quota_error(): void
+    {
+        Http::fake([
+            'id.wikipedia.org/*' => Http::response(['query' => ['pages' => [
+                ['title' => 'Fotosintesis', 'extract' => 'Proses menggunakan energi cahaya.', 'index' => 1],
+            ]]]),
+            'news.google.com/*' => Http::response('', 503),
+            'generativelanguage.googleapis.com/*' => Http::response([], 429),
+        ]);
+        $this->postJson('/api/v1/chat', ['question' => 'Apa itu fotosintesis?'])
+            ->assertOk()->assertSee('Ringkasan AI sedang tidak tersedia')
+            ->assertJsonPath('data.sources.0.url', 'https://id.wikipedia.org/wiki/Fotosintesis');
+    }
 }

@@ -116,8 +116,13 @@ export function interpret(question, catalog, context = {}) {
     }
     const estimate = /\b((meng)?hitung(kan)?|estimasi|simulasi|kalkulator)\b/.test(fullQuestion)
         || /\bberapa\b.*\b(pajak|pkb)\b.*\b(saya|sya|motor|mobil)\b/.test(fullQuestion);
-    if (estimate && /\b(pajak|pkb|opsen|kalkulator|estimasi)\b/.test(fullQuestion)) {
+    if (estimate && (/\b(pkb|opsen|pajak (?:kendaraan|motor|mobil|saya))\b/.test(fullQuestion)
+        || fullQuestion === 'buka kalkulator' || fullQuestion === 'bagaimana cara menghitung estimasi pajak')) {
         return { topic: 'tax', service };
+    }
+    const officeQuestion = /^(?:di mana alamat kantornya|sampai pukul berapa|jam berapa buka|jam buka|jam operasional|nomor telepon petugas|alamat kantornya)$/.test(fullQuestion);
+    if (!service && !officeQuestion && !/\b(samsat|manyar|stnk|bpkb|loket|pkb|swdkllj)\b/.test(fullQuestion)) {
+        return { topic: 'unknown', service };
     }
     const intent = classify(query);
     const topic = intent.score >= .3 ? intent.value : 'unknown';

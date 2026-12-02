@@ -35,7 +35,7 @@
                  class="size-12 rounded-full bg-blue-100 object-cover object-top">
             <div class="flex-1">
                 <h2 id="sidamar-chat-title" class="font-extrabold text-base">Tanya SiDamar</h2>
-                <p class="text-xs text-blue-100">Asisten layanan SAMSAT Manyar</p>
+                <p class="text-xs text-blue-100">Panduan SAMSAT dan pencarian informasi umum</p>
             </div>
             <button type="button" x-on:click="closeChat" autofocus aria-label="Tutup percakapan"
                     class="grid size-11 place-items-center rounded-full hover:bg-white/15">
@@ -45,7 +45,7 @@
             </button>
         </div>
         <div x-ref="scrollArea" class="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[#f1f6fb] px-4 py-5">
-            <p class="sidamar-bubble">Halo! Saya SiDamar. Apa yang ingin Anda siapkan sebelum ke SAMSAT Manyar?</p>
+            <p class="sidamar-bubble">Halo! Anda bisa bertanya tentang layanan SAMSAT atau mencari informasi tentang topik lain.</p>
             <div x-show="!messages.length" class="mt-3 grid gap-2" aria-label="Contoh pertanyaan">
                 <template x-for="question in examples" :key="question">
                     <button type="button" class="sidamar-choice" x-text="question" x-on:click="ask(question)"></button>
@@ -60,6 +60,17 @@
                             <template x-if="message.link">
                                 <a class="mt-2 inline-block font-bold text-[#0b4da2] underline underline-offset-2"
                                    :href="message.link.url" x-text="message.link.label"></a>
+                            </template>
+                            <template x-if="message.sources.length">
+                                <div class="mt-3 text-xs">
+                                    <strong>Hasil penelusuran</strong>
+                                    <ol class="mt-1 list-decimal space-y-1 pl-5">
+                                        <template x-for="source in message.sources" :key="source.url">
+                                            <li><a :href="source.url" x-text="source.label" target="_blank" rel="noopener noreferrer"
+                                                   class="font-semibold text-[#0b4da2] underline underline-offset-2"></a></li>
+                                        </template>
+                                    </ol>
+                                </div>
                             </template>
                         </div>
                     </div>
@@ -100,7 +111,7 @@
                     </svg>
                 </button>
             </div>
-            <p class="mt-2 px-1 text-[11px] text-slate-600">Pertanyaan umum dan konteks singkat dapat diproses oleh Google Gemini. Simpan NIK, nomor kendaraan, dan data pembayaran Anda.</p>
+            <p class="mt-2 px-1 text-[11px] text-slate-600">Gemini memproses pertanyaan dan konteks singkat. Kata kunci topik umum dicari di Wikipedia dan Google Berita. Simpan data pribadi Anda.</p>
         </form>
     </dialog>
 </div>
