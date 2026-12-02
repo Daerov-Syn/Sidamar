@@ -135,16 +135,14 @@
         @endphp
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-            @foreach($layanan as $l)
+            @foreach($layanan as $service)
                 @php
-                    $meta = $cardsMeta[$l->slug] ?? null;
-                    $title = $meta['nama'] ?? $l->nama;
-                    $desc = $meta['deskripsi'] ?? $l->deskripsi;
+                    $meta = $cardsMeta[$service['slug']] ?? null;
+                    $title = $meta['nama'] ?? $service['nama'];
+                    $desc = $meta['deskripsi'] ?? $service['deskripsi'];
                     $iconType = $meta['icon'] ?? 'document';
-                    $langkahCount = $l->langkah_count ?: count($l->langkah ?? []);
-                    $berkasCount = $l->berkas_count ?: count($l->berkas ?? []);
                 @endphp
-                <a href="{{ route('layanan.show', $l->slug) }}"
+                <a href="{{ route('layanan.show', $service['slug']) }}"
                    class="bg-white rounded-2xl border border-[#D9E7F4] p-5 shadow-sm hover:shadow-md hover:border-[#1E70D0]/50 transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between group">
                     <div>
                         {{-- Icon Box --}}
@@ -202,10 +200,10 @@
                     <div class="flex items-center justify-between mt-5 pt-3 border-t border-gray-100">
                         <div class="flex items-center gap-2">
                             <span class="bg-[#EBF3FC] text-[#1E70D0] text-[11px] font-semibold px-2 py-0.5 rounded">
-                                {{ $langkahCount }} langkah
+                                {{ $service['langkah_count'] }} langkah
                             </span>
                             <span class="text-[11px] text-gray-500 font-medium">
-                                {{ $berkasCount }} berkas
+                                {{ $service['berkas_count'] }} berkas
                             </span>
                         </div>
                         <span class="text-xs font-bold text-[#1E70D0] group-hover:translate-x-0.5 transition-transform inline-flex items-center">

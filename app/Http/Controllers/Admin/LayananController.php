@@ -7,6 +7,7 @@ use App\Http\Requests\StoreLayananRequest;
 use App\Http\Requests\UpdateLayananRequest;
 use App\Models\KategoriLayanan;
 use App\Models\Layanan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class LayananController extends Controller
@@ -83,6 +84,8 @@ class LayananController extends Controller
             }
         }
 
+        Cache::forget(Layanan::CACHE_RINGKASAN_BERANDA);
+
         return redirect()->route('admin.layanan.index')
             ->with('success', 'Layanan berhasil ditambahkan.');
     }
@@ -153,6 +156,8 @@ class LayananController extends Controller
             }
         }
 
+        Cache::forget(Layanan::CACHE_RINGKASAN_BERANDA);
+
         return redirect()->route('admin.layanan.index')
             ->with('success', 'Layanan berhasil diperbarui.');
     }
@@ -160,6 +165,8 @@ class LayananController extends Controller
     public function destroy(Layanan $layanan)
     {
         $layanan->delete();
+        Cache::forget(Layanan::CACHE_RINGKASAN_BERANDA);
+
         return redirect()->route('admin.layanan.index')
             ->with('success', 'Layanan berhasil dihapus.');
     }

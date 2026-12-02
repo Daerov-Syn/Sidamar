@@ -4,11 +4,11 @@
 
     $panduan = config('panduan_layanan');
     $catalog = $layanan->map(fn ($service) => [
-        'name' => $service->nama,
-        'slug' => $service->slug,
-        'page' => route('layanan.show', $service->slug, false),
-        'api' => route('api.v1.layanan.show', $service->slug, false),
-        'faqs' => $panduan[$service->slug]['faqs'] ?? [],
+        'name' => $service['nama'],
+        'slug' => $service['slug'],
+        'page' => route('layanan.show', $service['slug'], false),
+        'api' => route('api.v1.layanan.show', $service['slug'], false),
+        'faqs' => $panduan[$service['slug']]['faqs'] ?? [],
     ])->values();
 @endphp
 

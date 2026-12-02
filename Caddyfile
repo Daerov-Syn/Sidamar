@@ -7,6 +7,18 @@
     root * /app/public
     encode zstd gzip
 
+    @viteAssets {
+        path /build/assets/*
+        file
+    }
+    header @viteAssets Cache-Control "public, max-age=31536000, immutable"
+
+    @images {
+        path /images/*
+        file
+    }
+    header @images Cache-Control "public, max-age=86400"
+
     php_server {
         try_files {path} index.php
     }
