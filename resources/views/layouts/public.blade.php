@@ -56,7 +56,6 @@
                         </div>
                     </a>
 
-                    {{-- Quick Action / Admin Portal (Interactive Active State) --}}
                     <div class="hidden md:flex items-center gap-1.5">
                         @if(request()->routeIs('layanan.*'))
                             <a href="{{ route('beranda') }}"
@@ -73,12 +72,6 @@
                            class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-200 {{ request()->routeIs('masukan.*') ? 'bg-white text-[#0B4DA2] font-bold shadow-sm' : 'text-blue-100 hover:text-white hover:bg-white/15 font-semibold' }}">
                             Kritik &amp; Saran
                         </a>
-                        @auth('admin')
-                            <a href="{{ route('admin.dashboard') }}"
-                               class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-blue-100 hover:text-white hover:bg-white/15">
-                                Admin Portal
-                            </a>
-                        @endauth
                     </div>
 
                     {{-- Mobile menu button --}}
@@ -109,12 +102,6 @@
                    class="block px-3 py-2 rounded-lg text-sm transition-all duration-200 {{ request()->routeIs('masukan.*') ? 'bg-white text-[#0B4DA2] font-bold shadow-sm' : 'text-white hover:bg-white/10' }}">
                     Kritik &amp; Saran
                 </a>
-                @auth('admin')
-                    <a href="{{ route('admin.dashboard') }}"
-                       class="block px-3 py-2 rounded-lg text-sm font-semibold text-white hover:bg-white/10">
-                        Admin Portal
-                    </a>
-                @endauth
             </div>
         </nav>
     </header>

@@ -12,7 +12,7 @@ use Tests\TestCase;
 
 class AdminOtpLoginTest extends TestCase
 {
-    public function test_public_navigation_only_shows_the_dashboard_to_authenticated_staff(): void
+    public function test_public_navigation_hides_the_admin_portal_for_guests_and_staff(): void
     {
         $this->migrateServiceTables();
 
@@ -22,8 +22,8 @@ class AdminOtpLoginTest extends TestCase
         $this->get(route('admin.login'))->assertOk();
 
         $this->actingAs($this->admin, 'admin')
-            ->get(route('beranda'))->assertOk()->assertSeeText('Admin Portal')
-            ->assertSee(route('admin.dashboard'));
+            ->get(route('beranda'))->assertOk()->assertDontSeeText('Admin Portal')
+            ->assertDontSee(route('admin.dashboard'));
     }
 
     private Admin $admin;
