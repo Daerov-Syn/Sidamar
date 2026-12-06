@@ -89,5 +89,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/masukan', [AdminMasukanController::class, 'index'])->name('masukan.index');
         Route::patch('/masukan/{masukan}/status', [AdminMasukanController::class, 'updateStatus'])
             ->name('masukan.update-status');
+        Route::patch('/masukan/{masukan}/publikasi', [AdminMasukanController::class, 'updatePublikasi'])
+            ->name('masukan.update-publikasi');
     });
 });

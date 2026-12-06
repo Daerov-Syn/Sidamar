@@ -43,9 +43,6 @@
 
         <a href="{{ route('admin.layanan.index') }}"
            class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-gray-600 hover:text-[#0B4DA2] transition self-start sm:self-auto group">
-            <svg class="w-4 h-4 text-gray-500 group-hover:text-[#0B4DA2] transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-            </svg>
             <span>Kembali ke Daftar Layanan</span>
         </a>
     </div>
@@ -263,11 +260,6 @@
             {{-- Card Header with + Tambah Langkah --}}
             <div class="flex items-center justify-between pb-2 border-b border-gray-100">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-7 h-7 rounded-full border border-blue-200 bg-blue-50 text-[#1E70D0] flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
-                        </svg>
-                    </div>
                     <h2 class="text-sm sm:text-base font-bold text-[#0F2851]">
                         Alur Langkah (<span id="langkah-count">{{ count($langkahItems) }}</span>)
                     </h2>

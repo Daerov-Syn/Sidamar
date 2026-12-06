@@ -2,12 +2,18 @@
 export function readFloorPlan(markup) {
     const document = new DOMParser().parseFromString(markup, 'text/html');
 
+    // Only explicitly drawn links with named endpoints represent verified walking paths.
+    const links = [...document.querySelectorAll('#plan polyline[data-from][data-to]')];
     return [...document.querySelectorAll('#plan .place')].map((element) => {
         const rectangle = element.querySelector('.top');
         const coordinates = element.getAttribute('transform').match(/translate\(([\d.]+)[ ,]+([\d.]+)\)/);
 
         return {
             id: element.dataset.id,
+            paths: links.filter(link => link.dataset.from === element.dataset.id).map(link => ({
+                to: link.dataset.to,
+                points: Array.from(link.points, point => ({ x: point.x / 100, z: point.y / 100 })),
+            })),
             name: element.getAttribute('aria-label'),
             x: Number(coordinates[1]) / 100,
             z: Number(coordinates[2]) / 100,
@@ -48,7 +54,7 @@ export function locateStep(step, places) {
 
 export function buildRoute(steps, places) {
     const locations = new Map();
-    let unplacedCount = 0;
+    let previousPlace;
     const route = steps.map((step, index) => {
         const place = locateStep(step, places);
         const code = (step.kode_loket || '').trim().toUpperCase();
@@ -60,8 +66,8 @@ export function buildRoute(steps, places) {
                 placeId: place?.id,
                 placeIds: place?.placeIds || [],
                 name: place?.name || step.teks,
-                x: place ? place.x + place.width / 2 : 2 + unplacedCount++ * 2.8,
-                z: place ? place.z + place.depth / 2 : 8,
+                x: place ? place.x + place.width / 2 : null,
+                z: place ? place.z + place.depth / 2 : null,
                 mapped: Boolean(place),
                 steps: [],
             });
@@ -70,8 +76,10 @@ export function buildRoute(steps, places) {
         const location = locations.get(key);
         location.steps.push(index);
 
-        return { ...step, index, location };
+        const path = place && previousPlace?.paths?.find(path => path.to === place.id && path.points.length >= 2);
+        previousPlace = place;
+        return { ...step, index, location, path: path?.points || [] };
     });
 
-    return { route, locations: [...locations.values()] };
+    return { route, locations: [...locations.values()].filter((location) => location.mapped) };
 }

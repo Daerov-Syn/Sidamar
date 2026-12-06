@@ -6,7 +6,7 @@ export function createFlatMap({ host, pins, places, locations, route }) {
     const worldWidth = Math.max(22.5, ...locations.map((location) => location.x + 2));
     let activeIndex = 0;
     let zoom = 1;
-    let center = { x: worldWidth / 2, z: 4.5 };
+    let center = { x: worldWidth / 2, z: 3.15 };
 
     function draw() {
         const width = host.clientWidth;
@@ -43,8 +43,8 @@ export function createFlatMap({ host, pins, places, locations, route }) {
             rectangle(0.36, 1.08, 17.08, 3.5, '#ffffff');
             label('GEDUNG PELAYANAN', 8.8, 0.65);
             label('AREA LUAR', 20, 0.65);
-            label('Pintu masuk ↑', 8.75, 5.2, '#0b4da2');
-            label('Pintu keluar ↓', 6.3, 5.2);
+            label('Pintu masuk', 8.75, 5.2, '#0b4da2');
+            label('Pintu keluar', 6.3, 5.2);
             places.forEach((place) => {
                 const location = route[activeIndex]?.location;
                 const active = location?.placeId === place.id || location?.placeIds.includes(place.id);
@@ -53,36 +53,25 @@ export function createFlatMap({ host, pins, places, locations, route }) {
             });
         }
 
-        if (locations.some((location) => !location.mapped)) {
-            label('TAHAP TANPA POSISI PADA ASET', worldWidth / 2, 6.8);
-        }
-
-        route.slice(1).forEach((step, index) => {
-            const from = route[index].location;
-            const to = step.location;
-            const [startX, startY] = project(from.x, from.z);
-            const [endX, endY] = project(to.x, to.z);
-            const angle = Math.atan2(endY - startY, endX - startX);
-            const isActive = index + 1 === activeIndex;
-            context.strokeStyle = isActive ? '#1677ff' : '#7ca9d6';
-            context.fillStyle = context.strokeStyle;
-            context.lineWidth = isActive ? 3 : 1.5;
-            context.beginPath();
-            if (from === to) {
-                context.arc(startX + 20, startY - 25, 22, 0.8, 5.8);
-            } else {
-                context.moveTo(startX, startY);
-                context.lineTo(endX, endY);
+        route.forEach((step) => {
+            if (!step.path.length) {
+                return;
             }
-            context.stroke();
-            const arrowX = startX + (endX - startX) * 0.65;
-            const arrowY = startY + (endY - startY) * 0.65;
+            const points = step.path.map(point => project(point.x, point.z));
+            context.strokeStyle = step.index === activeIndex ? '#1677ff' : '#637d93';
+            context.lineWidth = 2;
             context.beginPath();
-            context.moveTo(arrowX, arrowY);
-            context.lineTo(arrowX - 10 * Math.cos(angle - 0.5), arrowY - 10 * Math.sin(angle - 0.5));
-            context.lineTo(arrowX - 10 * Math.cos(angle + 0.5), arrowY - 10 * Math.sin(angle + 0.5));
-            context.closePath();
-            context.fill();
+            context.moveTo(...points[0]);
+            points.slice(1).forEach(point => context.lineTo(...point));
+            context.stroke();
+            const [x, y] = points.at(-1);
+            const [previousX, previousY] = points.at(-2);
+            const angle = Math.atan2(y - previousY, x - previousX);
+            context.beginPath();
+            context.moveTo(x - 8 * Math.cos(angle - 0.5), y - 8 * Math.sin(angle - 0.5));
+            context.lineTo(x, y);
+            context.lineTo(x - 8 * Math.cos(angle + 0.5), y - 8 * Math.sin(angle + 0.5));
+            context.stroke();
         });
 
         locations.forEach((location, index) => {
@@ -100,14 +89,17 @@ export function createFlatMap({ host, pins, places, locations, route }) {
     return {
         select(index, focus) {
             activeIndex = index;
-            if (focus) {
+            if (focus && route[index].location.mapped) {
                 center = route[index].location;
                 zoom = host.clientWidth < 600 ? 2.8 : 1.7;
+            } else if (focus) {
+                center = { x: worldWidth / 2, z: 3.15 };
+                zoom = 1;
             }
             draw();
         },
         overview() {
-            center = { x: worldWidth / 2, z: 4.5 };
+            center = { x: worldWidth / 2, z: 3.15 };
             zoom = 1;
             draw();
         },

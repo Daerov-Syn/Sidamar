@@ -5,12 +5,19 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreMasukanRequest;
 use App\Models\Masukan;
+use Illuminate\View\View;
 
 class MasukanController extends Controller
 {
-    public function create()
+    public function create(): View
     {
-        return view('public.masukan');
+        $komentar = Masukan::query()
+            ->where('terpublikasi', true)
+            ->orderByDesc('id')
+            ->simplePaginate(10, ['id', 'isi', 'created_at'])
+            ->fragment('komentar');
+
+        return view('public.masukan', compact('komentar'));
     }
 
     public function store(StoreMasukanRequest $request)

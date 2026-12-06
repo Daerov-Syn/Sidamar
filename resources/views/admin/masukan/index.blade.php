@@ -11,7 +11,7 @@
                 Data Masukan
             </h1>
             <p class="text-xs sm:text-sm text-gray-500 mt-1">
-                Kritik dan Saran Wajib Pajak
+                Kritik dan Saran Wajib Pajak. Tinjau isi dan pastikan pengirim menyetujui publikasi sebelum menampilkan komentar.
             </p>
         </div>
 
@@ -116,6 +116,14 @@
                                 </svg>
                             </div>
                         </div>
+                    </form>
+                    <form method="POST" action="{{ route('admin.masukan.update-publikasi', $m->id) }}" class="mt-2">
+                        @csrf
+                        @method('PATCH')
+                        <button type="submit" name="terpublikasi" value="{{ $m->terpublikasi ? '0' : '1' }}"
+                                class="text-xs font-semibold text-[#0B4DA2] hover:underline">
+                            {{ $m->terpublikasi ? 'Sembunyikan dari publik' : 'Tampilkan ke publik' }}
+                        </button>
                     </form>
                 </div>
             </div>

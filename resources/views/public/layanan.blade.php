@@ -57,8 +57,8 @@
                     <p class="text-sm text-gray-500 line-clamp-2 mb-3">{{ $l->deskripsi }}</p>
                 @endif
                 <div class="flex gap-4 text-xs text-gray-400 font-mono">
-                    <span>📄 {{ $l->berkas_count }} berkas</span>
-                    <span>📋 {{ $l->langkah_count }} langkah</span>
+                    <span>{{ $l->berkas_count }} berkas</span>
+                    <span>{{ $l->langkah_count }} langkah</span>
                 </div>
             </a>
             @endforeach

@@ -19,6 +19,9 @@
     }
     header @images Cache-Control "public, max-age=86400"
 
+    @floorPlan path /denah-samsat.html
+    header @floorPlan Cache-Control "public, max-age=3600"
+
     php_server {
         try_files {path} index.php
     }

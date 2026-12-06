@@ -6,7 +6,6 @@
 @php
     $meta = config('panduan_layanan')[$layanan->slug] ?? [
         'kategori_label' => strtoupper($layanan->kategori->nama ?? 'LAYANAN SAMSAT'),
-        'icon' => 'document',
         'subtitle' => $layanan->deskripsi ?? 'Informasi persyaratan dan alur layanan resmi KB SAMSAT Surabaya Timur',
         'faqs' => [
             [
@@ -25,7 +24,6 @@
     ];
 
     $kategoriPill = $meta['kategori_label'];
-    $iconType = $meta['icon'];
     $subtitleDesc = $meta['subtitle'];
     $faqList = $meta['faqs'];
     $berkasCount = $layanan->berkas->count();
@@ -44,63 +42,18 @@
         <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
             <a href="{{ route('beranda') }}"
                class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0B4DA2] hover:text-blue-900 bg-white border border-[#D9E7F4] px-4 py-2 rounded-xl shadow-sm hover:shadow transition group">
-                <svg class="w-4 h-4 text-[#0B4DA2] transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
-                </svg>
                 <span>Kembali ke Beranda</span>
             </a>
 
-            <nav class="text-xs text-gray-500 hidden sm:flex items-center gap-2">
+            <nav aria-label="Navigasi halaman" class="text-xs text-gray-500 hidden sm:flex items-center gap-3">
                 <a href="{{ route('beranda') }}" class="hover:text-[#0B4DA2] transition">Beranda</a>
-                <span>/</span>
                 <span class="text-gray-400">Jenis Layanan</span>
-                <span>/</span>
                 <span class="font-bold text-[#0F2851]">{{ $layanan->nama }}</span>
             </nav>
         </div>
 
         {{-- 1. Service Header Card (Matching Mockup) --}}
         <div class="bg-white rounded-2xl sm:rounded-3xl border border-[#D9E7F4] shadow-sm p-6 sm:p-8 mb-6 flex flex-col sm:flex-row items-start gap-5">
-            {{-- Service Icon Circle --}}
-            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#EAF2FB] text-[#1E70D0] flex items-center justify-center shrink-0 shadow-inner">
-                @if($iconType === 'ban')
-                    {{-- Lapor Jual (Prohibited icon) --}}
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
-                    </svg>
-                @elseif($iconType === 'logout')
-                    {{-- Mutasi Keluar --}}
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                    </svg>
-                @elseif($iconType === 'login')
-                    {{-- Mutasi Masuk --}}
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
-                    </svg>
-                @elseif($iconType === 'plus')
-                    {{-- Kendaraan Baru --}}
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                @elseif($iconType === 'calendar')
-                    {{-- Penul 5 Tahun --}}
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
-                @elseif($iconType === 'swap')
-                    {{-- BBN Intern --}}
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
-                    </svg>
-                @else
-                    {{-- STNK Duplikat / Default Document --}}
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                    </svg>
-                @endif
-            </div>
-
             <div class="flex-1">
                 {{-- Category Pill --}}
                 <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EAF2FB] text-[#1E70D0] text-[11px] font-bold tracking-wider uppercase mb-2">
@@ -263,11 +216,6 @@
                 <div>
                     {{-- Column Header --}}
                     <div class="flex items-start gap-3 pb-4 border-b border-gray-100">
-                        <div class="w-8 h-8 rounded-lg bg-[#EAF2FB] text-[#1E70D0] flex items-center justify-center shrink-0 mt-0.5">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                            </svg>
-                        </div>
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-[#0F2851] leading-tight">
                                 Alur Layanan di Loket
@@ -281,7 +229,7 @@
                     @if($langkahCount > 0)
                         <button type="button" x-on:click="$dispatch('open-service-map', { step: 0 })"
                                 class="mt-4 min-h-11 inline-flex items-center gap-2 rounded-xl bg-[#0B4DA2] px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#09418A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
-                            Lihat Alur di Denah <span aria-hidden="true">?</span>
+                            Lihat Alur di Denah
                         </button>
                     @endif
 
@@ -297,6 +245,7 @@
                             <div x-data="{ open: {{ $stepNum === 1 ? 'true' : 'false' }} }"
                                  class="rounded-xl border border-gray-100 bg-[#FAFCFE] transition overflow-hidden">
                                 <button type="button"
+                                        :aria-expanded="open ? 'true' : 'false'"
                                         x-on:click="open = !open"
                                         class="w-full p-3.5 text-left flex items-center justify-between gap-3 hover:bg-[#F2F8FD] transition">
                                     <div class="flex items-center gap-3">
@@ -319,11 +268,6 @@
                                         </div>
                                     </div>
 
-                                    <svg class="w-4 h-4 text-gray-400 transition-transform duration-200 shrink-0"
-                                         :class="open ? 'rotate-180' : ''"
-                                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                                    </svg>
                                 </button>
 
                                 <div x-show="open" x-transition class="px-4 pb-3 pt-1 text-xs text-gray-600 border-t border-gray-100 bg-white">
@@ -332,7 +276,7 @@
                                     </p>
                                     <button type="button" x-on:click="$dispatch('open-service-map', { step: {{ $idx }} })"
                                             class="mt-2 min-h-11 text-[#1E70D0] font-semibold hover:underline">
-                                        Lihat tahap ini di denah &rarr;
+                                        Lihat tahap ini di denah
                                     </button>
                                 </div>
                             </div>
@@ -356,9 +300,6 @@
                                 <span class="text-[10px] text-blue-200 block">Klik untuk melihat ringkasan &amp; langkah terakhir sebelum pulang</span>
                             </div>
                         </div>
-                        <svg class="w-4 h-4 text-blue-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                        </svg>
                     </div>
 
                     <div class="flex items-center justify-between text-[10px] text-gray-400 mt-2 px-1">
@@ -530,6 +471,7 @@
                     <div x-data="{ openFaq: false }"
                          class="rounded-xl border border-gray-100 bg-[#FAFCFE] overflow-hidden transition">
                         <button type="button"
+                                :aria-expanded="openFaq ? 'true' : 'false'"
                                 x-on:click="openFaq = !openFaq"
                                 class="w-full p-4 text-left flex items-center justify-between gap-4 hover:bg-[#F2F8FD] transition">
                             <div class="flex items-center gap-3">
@@ -538,11 +480,6 @@
                                 </div>
                                 <span class="text-xs sm:text-sm font-bold text-[#0F2851]" x-text="faq.q"></span>
                             </div>
-                            <svg class="w-4 h-4 text-gray-400 transition-transform duration-200 shrink-0"
-                                 :class="openFaq ? 'rotate-180' : ''"
-                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                            </svg>
                         </button>
                         <div x-show="openFaq" x-transition class="px-5 pb-4 pt-1 text-xs sm:text-sm text-gray-600 border-t border-gray-100 bg-white leading-relaxed" x-text="faq.a"></div>
                     </div>

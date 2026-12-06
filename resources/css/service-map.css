@@ -36,7 +36,6 @@
 .is-active > .service-map-number, .service-map-current .service-map-number { background: #1677ff; color: #fff; }
 .service-map-step-list strong { display: block; font-size: 13px; line-height: 1.5; }
 .service-map-step-list small { display: block; font-size: 10px; color: #64748b; margin-top: 3px; }
-.service-map-step-arrow { margin-left: auto; color: #1e70d0; }
 .service-map-main { min-width: 0; padding: 22px 26px; }
 .service-map-heading { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .service-map-heading h3 { font-size: 14px; font-weight: 700; }
@@ -48,7 +47,7 @@
 .service-map-pin { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; width: max-content; max-width: 180px; }
 .service-map-pin[hidden] { display: none; }
 .service-map-pin.is-active { z-index: 2; }
-.service-map-pin-name { display: none; padding: 5px 8px; margin-bottom: 4px; border-radius: 7px; background: #fff; box-shadow: 0 2px 10px #0724481a; font-size: 11px; font-weight: 700; max-width: 175px; text-align: center; }
+.service-map-pin-name { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); width: max-content; display: none; padding: 5px 8px; margin-bottom: 4px; border-radius: 7px; background: #fff; box-shadow: 0 2px 10px #0724481a; font-size: 11px; font-weight: 700; max-width: 175px; text-align: center; }
 .service-map-pin.is-active .service-map-pin-name, .service-map-pin:focus-within .service-map-pin-name { display: block; }
 .service-map-pin-buttons { display: flex; flex-wrap: wrap; justify-content: center; }
 .service-map-pin button { pointer-events: auto; min-width: 44px; height: 44px; border: 4px solid #ffffff; border-radius: 50%; color: #0b4da2; background: #dcecff; box-shadow: 0 2px 7px #07244826; font-weight: 800; font-size: 15px; }

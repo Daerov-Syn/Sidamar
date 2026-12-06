@@ -34,9 +34,9 @@
                                 <span class="service-map-number" x-text="index + 1"></span>
                                 <span>
                                     <strong x-text="step.teks"></strong>
-                                    <small x-text="step.kode_loket || 'Loket belum tercatat'"></small>
+                                    <small x-text="step.kode_loket"></small>
+                                    <small x-show="locationPending(index)">Lokasi belum tercatat</small>
                                 </span>
-                                <span class="service-map-step-arrow" aria-hidden="true">↗</span>
                             </button>
                         </li>
                     </template>
@@ -77,8 +77,7 @@
                 </div>
 
                 <div class="service-map-caption">
-                    <p><strong>Ilustrasi alur layanan</strong> · Garis berpanah menghubungkan urutan tahap. Posisi area mengikuti aset denah proyek.</p>
-                    <p>Angka pada penanda menunjukkan tahap kunjungan. Tahap tanpa posisi pada aset ditampilkan pada bagian terpisah.</p>
+                    <p><strong>Ilustrasi alur layanan</strong> · Nomor pada penanda mengikuti urutan langkah layanan.</p>
                     <p x-show="mode === '3D'">Geser untuk rotasi terbatas. Cubit atau gunakan tombol + dan − untuk zoom.</p>
                     <p x-show="status" x-text="status" role="status"></p>
                     <details x-show="places.length" class="service-map-area-key">
@@ -101,7 +100,7 @@
                         <span class="service-map-code" x-show="currentStep.kode_loket" x-text="currentStep.kode_loket"></span>
                     </div>
                     <p class="service-map-activity" x-text="currentStep.keterangan || currentStep.teks"></p>
-                    <p class="service-map-location" x-text="currentLocation.mapped ? 'Lokasi pada denah · ' + currentLocation.name : 'Posisi loket belum tercatat pada aset denah. Konfirmasikan lokasi kepada petugas.'"></p>
+                    <p class="service-map-location" x-text="currentLocation.mapped ? 'Lokasi pada denah · ' + currentLocation.name : 'Lokasi belum tercatat'"></p>
                     <details class="service-map-documents">
                         <summary>Berkas yang perlu disiapkan untuk <span x-text="service.nama"></span> (<span x-text="service.berkas.length"></span>)</summary>
                         <p>Persyaratan umum layanan. Rincian berkas per tahap belum tersedia.</p>
@@ -120,9 +119,9 @@
                 </section>
 
                 <div class="service-map-navigation">
-                    <button type="button" x-on:click="selectStep(activeIndex - 1)" :disabled="activeIndex === 0">← Sebelumnya</button>
+                    <button type="button" x-on:click="selectStep(activeIndex - 1)" :disabled="activeIndex === 0">Sebelumnya</button>
                     <span x-text="(activeIndex + 1) + ' / ' + steps.length"></span>
-                    <button type="button" x-on:click="selectStep(activeIndex + 1)" :disabled="activeIndex === steps.length - 1">Berikutnya →</button>
+                    <button type="button" x-on:click="selectStep(activeIndex + 1)" :disabled="activeIndex === steps.length - 1">Berikutnya</button>
                 </div>
             </div>
         </div>

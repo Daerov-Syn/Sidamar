@@ -12,9 +12,6 @@
         <div class="mb-5">
             <a href="{{ route('beranda') }}"
                class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-gray-600 hover:text-[#0B4DA2] transition group">
-                <svg class="w-4 h-4 text-gray-500 group-hover:text-[#0B4DA2] transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-                </svg>
                 <span>Kembali</span>
             </a>
         </div>
@@ -37,7 +34,7 @@
             <svg class="w-4 h-4 text-[#16A34A] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
             </svg>
-            <span class="font-medium">Protected by XSS &amp; SQL-Injection Anti-Spam Filter · Data Anda aman &amp; tidak dibagikan</span>
+            <span class="font-medium">Nama dan kontak dari formulir bersifat privat. Isi komentar dapat ditampilkan dengan persetujuan pengirim. Hindari menulis data pribadi di kolom Kritik atau Saran.</span>
         </div>
 
         {{-- Form Card --}}
@@ -166,6 +163,32 @@
                 </form>
             </div>
         </div>
+        <section id="komentar" aria-labelledby="judul-komentar" class="mt-8 scroll-mt-24 space-y-4">
+            <h2 id="judul-komentar" class="text-xl font-extrabold text-[#0F2851]">Komentar Pengunjung</h2>
+            @forelse($komentar as $komentarPengunjung)
+                <article class="rounded-2xl border border-[#D9E7F4] bg-white p-5 shadow-sm">
+                    @if($komentarPengunjung->created_at)
+                        <time class="mb-2 block text-xs text-slate-600" datetime="{{ $komentarPengunjung->created_at->toDateString() }}">
+                            {{ $komentarPengunjung->created_at->format('d/m/Y') }}
+                        </time>
+                    @endif
+                    <p class="whitespace-pre-wrap [overflow-wrap:anywhere] text-sm leading-relaxed text-slate-700">{{ $komentarPengunjung->isi }}</p>
+                </article>
+            @empty
+                <p class="rounded-2xl border border-[#D9E7F4] bg-white p-5 text-sm text-slate-600">Belum ada komentar yang dipublikasikan.</p>
+            @endforelse
+
+            @if($komentar->hasPages())
+                <nav aria-label="Halaman komentar" class="flex flex-wrap gap-3">
+                    @if($komentar->previousPageUrl())
+                        <a class="btn-secondary" href="{{ $komentar->previousPageUrl() }}">Komentar sebelumnya</a>
+                    @endif
+                    @if($komentar->nextPageUrl())
+                        <a class="btn-secondary" href="{{ $komentar->nextPageUrl() }}">Komentar berikutnya</a>
+                    @endif
+                </nav>
+            @endif
+        </section>
     </div>
 
     {{-- =====================================================

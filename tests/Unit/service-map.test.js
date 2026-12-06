@@ -24,16 +24,25 @@ test('repeated counter visits retain every step number at one location', () => {
     assert.deepEqual(result.route.map((step) => step.teks), steps.map((step) => step.teks));
 });
 
-test('unknown and legacy locations stay schematic without inferred rooms or documents', () => {
+test('unknown and legacy steps stay in the list without map pins', () => {
     const steps = [{ teks: 'Siapkan berkas' }, { teks: 'Antrian MTC', kode_loket: 'MTC' }];
     const result = buildRoute(steps, places);
 
-    assert.equal(result.locations.length, 2);
-    assert.ok(result.locations.every((location) => !location.mapped));
+    assert.deepEqual(result.locations, []);
+    assert.ok(result.route.every(({ location }) => !location.mapped && location.x === null && location.z === null));
     assert.equal(result.route[0].kode_loket, undefined);
     assert.equal(locateStep({ kode_loket: 'P', teks: 'Penyerahan STNK + BPKB' }, places), null);
     assert.equal(locateStep({ kode_loket: 'P', teks: 'Penyerahan STNK' }, places).id, '7');
     assert.deepEqual(buildRoute([], places), { route: [], locations: [] });
+});
+
+test('draws only a recorded path between consecutive mapped stops', () => {
+    const points = [{ x: 4.1, z: 2.7 }, { x: 9, z: 2.7 }];
+    const plan = [{ ...places[0], paths: [{ to: '14', points }] }, places[1]];
+    const steps = ['KAS', 'FISKAL', 'KAS', 'MTC', 'FISKAL'].map(kode_loket => ({ kode_loket }));
+    const { route } = buildRoute(steps, plan);
+
+    assert.deepEqual(route.map(step => step.path), [[], points, [], [], []]);
 });
 
 test('physical inspection highlights both vehicle areas from the asset', () => {

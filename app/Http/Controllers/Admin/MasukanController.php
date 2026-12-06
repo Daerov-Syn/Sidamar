@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UpdateMasukanStatusRequest;
 use App\Models\Masukan;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class MasukanController extends Controller
@@ -28,6 +29,15 @@ class MasukanController extends Controller
         ];
 
         return view('admin.masukan.index', compact('masukan', 'counts', 'status'));
+    }
+
+    public function updatePublikasi(Request $request, Masukan $masukan): RedirectResponse
+    {
+        $data = $request->validate(['terpublikasi' => ['required', 'boolean']]);
+        $masukan->terpublikasi = (bool) $data['terpublikasi'];
+        $masukan->save();
+
+        return back()->with('success', $masukan->terpublikasi ? 'Komentar ditampilkan di portal publik.' : 'Komentar disembunyikan dari portal publik.');
     }
 
     public function updateStatus(UpdateMasukanStatusRequest $request, Masukan $masukan)

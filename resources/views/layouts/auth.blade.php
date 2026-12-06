@@ -48,7 +48,6 @@
             <div class="p-5 sm:p-6 lg:p-8 pb-0 flex items-center justify-between">
                 <a href="{{ route('beranda') }}"
                    class="inline-flex items-center text-xs sm:text-sm font-semibold text-slate-500 hover:text-[#0B4DA2] transition-colors gap-1.5 group py-1 px-2.5 -ml-2.5 rounded-lg hover:bg-slate-50">
-                    <span class="text-base sm:text-lg leading-none transition-transform group-hover:-translate-x-1">&lt;</span>
                     Kembali ke Portal Publik
                 </a>
             </div>

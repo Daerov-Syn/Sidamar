@@ -60,7 +60,7 @@
 
     <div class="mt-6 sm:mt-8 text-center">
         <a href="{{ route('admin.login') }}" class="inline-flex items-center text-xs sm:text-sm font-semibold text-slate-500 hover:text-[#0d47a1] transition-colors gap-1 group py-1 px-2.5 rounded-lg hover:bg-slate-50">
-            <span class="transition-transform group-hover:-translate-x-0.5">&lt;</span> Kembali ke Login
+            Kembali ke Login
         </a>
     </div>
 </div>

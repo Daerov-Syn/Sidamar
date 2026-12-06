@@ -61,9 +61,6 @@
                         @if(request()->routeIs('layanan.*'))
                             <a href="{{ route('beranda') }}"
                                class="mr-2 px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition-colors inline-flex items-center gap-1 border border-white/20 shadow-sm">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
-                                </svg>
                                 <span>Kembali</span>
                             </a>
                         @endif
@@ -76,10 +73,12 @@
                            class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-200 {{ request()->routeIs('masukan.*') ? 'bg-white text-[#0B4DA2] font-bold shadow-sm' : 'text-blue-100 hover:text-white hover:bg-white/15 font-semibold' }}">
                             Kritik &amp; Saran
                         </a>
-                        <a href="{{ route('admin.login') }}"
-                           class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-200 {{ request()->routeIs('admin.*') ? 'bg-white text-[#0B4DA2] font-bold shadow-sm' : 'text-blue-100 hover:text-white hover:bg-white/15 font-semibold' }}">
-                            Admin Portal
-                        </a>
+                        @auth('admin')
+                            <a href="{{ route('admin.dashboard') }}"
+                               class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-blue-100 hover:text-white hover:bg-white/15">
+                                Admin Portal
+                            </a>
+                        @endauth
                     </div>
 
                     {{-- Mobile menu button --}}
@@ -98,7 +97,7 @@
                 @if(request()->routeIs('layanan.*'))
                     <a href="{{ route('beranda') }}"
                        class="block px-3 py-2 rounded-lg text-sm font-bold text-accent-yellow hover:bg-white/10 mb-1 border-b border-blue-400/20">
-                        &larr; Kembali ke Beranda
+                        Kembali ke Beranda
                     </a>
                 @endif
                 <a href="{{ route('beranda') }}"
@@ -110,10 +109,12 @@
                    class="block px-3 py-2 rounded-lg text-sm transition-all duration-200 {{ request()->routeIs('masukan.*') ? 'bg-white text-[#0B4DA2] font-bold shadow-sm' : 'text-white hover:bg-white/10' }}">
                     Kritik &amp; Saran
                 </a>
-                <a href="{{ route('admin.login') }}"
-                   class="block px-3 py-2 rounded-lg text-sm transition-all duration-200 {{ request()->routeIs('admin.*') ? 'bg-white text-[#0B4DA2] font-bold shadow-sm' : 'text-white hover:bg-white/10' }}">
-                    Admin Portal
-                </a>
+                @auth('admin')
+                    <a href="{{ route('admin.dashboard') }}"
+                       class="block px-3 py-2 rounded-lg text-sm font-semibold text-white hover:bg-white/10">
+                        Admin Portal
+                    </a>
+                @endauth
             </div>
         </nav>
     </header>

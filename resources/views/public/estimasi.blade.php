@@ -16,7 +16,7 @@
 @endphp
 
 <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-    <a href="{{ route('beranda') }}" class="text-sm font-semibold text-[#0B4DA2]">&larr; Beranda</a>
+    <a href="{{ route('beranda') }}" class="text-sm font-semibold text-[#0B4DA2]">Beranda</a>
     <h1 class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F2851]">Estimasi pajak kendaraan</h1>
     <p class="mt-2 text-gray-600">Hitung PKB dan opsen untuk kendaraan terdaftar di Kota Surabaya, atau periksa keringanan atas satu tahun tunggakan.</p>
     <div class="grid gap-5 mt-7 lg:grid-cols-5 items-start">

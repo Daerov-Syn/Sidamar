@@ -12,6 +12,20 @@ use Tests\TestCase;
 
 class AdminOtpLoginTest extends TestCase
 {
+    public function test_public_navigation_only_shows_the_dashboard_to_authenticated_staff(): void
+    {
+        $this->migrateServiceTables();
+
+        $this->withSession(['otp_admin_id' => $this->admin->id])
+            ->get(route('beranda'))->assertOk()->assertDontSeeText('Admin Portal');
+        $this->get(route('admin.dashboard'))->assertRedirectToRoute('admin.login');
+        $this->get(route('admin.login'))->assertOk();
+
+        $this->actingAs($this->admin, 'admin')
+            ->get(route('beranda'))->assertOk()->assertSeeText('Admin Portal')
+            ->assertSee(route('admin.dashboard'));
+    }
+
     private Admin $admin;
 
     protected function setUp(): void

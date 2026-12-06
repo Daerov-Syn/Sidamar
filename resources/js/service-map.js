@@ -27,6 +27,9 @@ export default function serviceMap(service = { nama: '', langkah: [], berkas: []
         get currentLocation() {
             return this.route[this.activeIndex]?.location || {};
         },
+        locationPending(index) {
+            return this.route[index]?.location.mapped === false;
+        },
         openFromEvent(event) {
             return this.openMap(event.detail?.step ?? 0);
         },
@@ -50,19 +53,21 @@ export default function serviceMap(service = { nama: '', langkah: [], berkas: []
             this.locations = [];
             const request = ++generation;
 
-            let places = [];
+            let places = this.places;
             try {
-                const response = await fetch(planUrl);
-                if (!response.ok) {
-                    throw new Error('Floor plan unavailable');
-                }
-                places = readFloorPlan(await response.text());
                 if (!places.length) {
-                    throw new Error('Floor plan empty');
+                    const response = await fetch(planUrl);
+                    if (!response.ok) {
+                        throw new Error('Floor plan unavailable');
+                    }
+                    places = readFloorPlan(await response.text());
+                    if (!places.length) {
+                        throw new Error('Floor plan empty');
+                    }
                 }
             } catch {
                 if (request === generation) {
-                    this.status = 'Aset gedung belum tersedia. Urutan layanan ditampilkan secara skematis.';
+                    this.status = 'Aset gedung belum tersedia. Ikuti daftar langkah layanan.';
                 }
             }
 

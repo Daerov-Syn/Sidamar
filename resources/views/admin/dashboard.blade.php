@@ -66,7 +66,6 @@
                 <a href="{{ route('admin.layanan.index') }}"
                    class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0B4DA2] hover:text-blue-800 hover:underline transition">
                     <span>Kelola</span>
-                    <span>→</span>
                 </a>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -84,11 +83,6 @@
                         <p class="text-[11px] text-gray-400 font-mono mt-0.5">
                             {{ $l->berkas_count }} berkas · {{ $l->langkah_count }} langkah
                         </p>
-                    </div>
-                    <div class="w-6 h-6 rounded-lg text-gray-300 group-hover:text-[#0B4DA2] flex items-center justify-center shrink-0 transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                        </svg>
                     </div>
                 </a>
                 @empty
@@ -153,7 +147,6 @@
         <a href="{{ route('admin.masukan.index') }}"
            class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0B4DA2] hover:text-blue-800 hover:underline transition">
             <span>Lihat Semua Masukan</span>
-            <span>→</span>
         </a>
     </div>
 

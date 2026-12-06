@@ -31,7 +31,8 @@
       "dest": "/public/robots.txt"
     },
     {
-      "src": "/denah-samsat.html",
+      "src": "/denah-samsat\\.html",
+      "headers": { "Cache-Control": "public, max-age=3600" },
       "dest": "/public/denah-samsat.html"
     },
     {

@@ -12,9 +12,6 @@
             <div class="md:col-span-7 space-y-5">
                 {{-- Self-Service Badge --}}
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-900/50 border border-blue-400/30 text-xs font-medium text-blue-100 shadow-sm backdrop-blur-sm">
-                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                    </svg>
                     <span>Self-Service · Tanpa Login · Tanpa NIK</span>
                 </div>
 
@@ -29,7 +26,7 @@
                     Cari tahu dokumen yang perlu disiapkan dan urutan loket yang harus dilalui sebelum datang ke SAMSAT Surabaya Timur.
                 </p>
 
-                <a href="{{ route('estimasi.index') }}" class="inline-flex min-h-11 items-center gap-3 rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#0B4DA2] hover:bg-blue-50">Hitung estimasi pajak kendaraan <span aria-hidden="true">&rarr;</span></a>
+                <a href="{{ route('estimasi.index') }}" class="inline-flex min-h-11 items-center gap-3 rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#0B4DA2] hover:bg-blue-50">Hitung estimasi pajak kendaraan</a>
 
                 {{-- Info Badges --}}
                 <div class="flex flex-wrap items-center gap-2 pt-1">
@@ -58,7 +55,6 @@
                             <span class="block text-[11px] text-blue-200 leading-tight">Jl. Manyar Kertoarjo No. 1</span>
                             <span class="block text-xs sm:text-sm font-bold text-white leading-tight mt-0.5">Surabaya Timur</span>
                         </div>
-                        <span class="text-blue-200" aria-hidden="true">↗</span>
                     </x-samsat-location-link>
                 </div>
             </div>
@@ -81,9 +77,6 @@
 
         {{-- Tips Box --}}
         <div class="mt-5 p-4 rounded-xl bg-[#E2EDF8] border border-[#BFDBFE] flex items-start gap-3 text-[#0F2851]">
-            <div class="w-5 h-5 rounded-full bg-[#1A73E8] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
-                i
-            </div>
             <div class="text-xs sm:text-sm leading-relaxed">
                 <span class="font-bold text-[#0F2851] block mb-0.5">Tips sebelum datang ke SAMSAT</span>
                 <span class="text-gray-600">
@@ -99,37 +92,30 @@
                 'lapor-jual' => [
                     'nama' => 'Lapor Jual',
                     'deskripsi' => 'Blokir lapor jual ERI & layanan progresif',
-                    'icon' => 'ban',
                 ],
                 'mutasi-keluar' => [
                     'nama' => 'Mutasi Keluar',
                     'deskripsi' => 'Layanan pindah daerah / fiskal',
-                    'icon' => 'logout',
                 ],
                 'mutasi-masuk' => [
                     'nama' => 'Mutasi Masuk',
                     'deskripsi' => 'Pendaftaran kendaraan masuk dari daerah lain',
-                    'icon' => 'login',
                 ],
                 'kendaraan-baru' => [
                     'nama' => 'Kendaraan Baru',
                     'deskripsi' => 'Pendaftaran BPKB / STNK kendaraan baru',
-                    'icon' => 'plus',
                 ],
                 'stnk-duplikat' => [
                     'nama' => 'STNK Duplikat',
                     'deskripsi' => 'Pengurusan STNK hilang atau rusak',
-                    'icon' => 'document',
                 ],
                 'perpanjangan-5-tahunan' => [
                     'nama' => 'Penul 5 Tahun',
                     'deskripsi' => 'Pajak 5 tahunan, ganti plat nomor & pindah alamat',
-                    'icon' => 'calendar',
                 ],
                 'bbn-intern' => [
                     'nama' => 'BBN Intern',
                     'deskripsi' => 'Balik nama kendaraan bermotor',
-                    'icon' => 'swap',
                 ],
             ];
         @endphp
@@ -140,51 +126,10 @@
                     $meta = $cardsMeta[$service['slug']] ?? null;
                     $title = $meta['nama'] ?? $service['nama'];
                     $desc = $meta['deskripsi'] ?? $service['deskripsi'];
-                    $iconType = $meta['icon'] ?? 'document';
                 @endphp
                 <a href="{{ route('layanan.show', $service['slug']) }}"
                    class="bg-white rounded-2xl border border-[#D9E7F4] p-5 shadow-sm hover:shadow-md hover:border-[#1E70D0]/50 transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between group">
                     <div>
-                        {{-- Icon Box --}}
-                        <div class="w-10 h-10 rounded-xl bg-[#EAF2FB] text-[#1E70D0] flex items-center justify-center mb-3 group-hover:bg-[#1E70D0] group-hover:text-white transition-colors">
-                            @if($iconType === 'ban')
-                                {{-- Lapor Jual (Prohibited/slash circle) --}}
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
-                                </svg>
-                            @elseif($iconType === 'logout')
-                                {{-- Mutasi Keluar --}}
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                                </svg>
-                            @elseif($iconType === 'login')
-                                {{-- Mutasi Masuk --}}
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
-                                </svg>
-                            @elseif($iconType === 'plus')
-                                {{-- Kendaraan Baru --}}
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                </svg>
-                            @elseif($iconType === 'calendar')
-                                {{-- Penul 5 Tahun --}}
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                </svg>
-                            @elseif($iconType === 'swap')
-                                {{-- BBN Intern --}}
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
-                                </svg>
-                            @else
-                                {{-- STNK Duplikat / Default Document --}}
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                </svg>
-                            @endif
-                        </div>
-
                         {{-- Service Title --}}
                         <h3 class="font-bold text-[#0F2851] text-sm group-hover:text-[#1E70D0] transition-colors leading-tight">
                             {{ $title }}
@@ -206,8 +151,8 @@
                                 {{ $service['berkas_count'] }} berkas
                             </span>
                         </div>
-                        <span class="text-xs font-bold text-[#1E70D0] group-hover:translate-x-0.5 transition-transform inline-flex items-center">
-                            Lihat &gt;
+                        <span class="text-xs font-bold text-[#1E70D0]">
+                            Lihat
                         </span>
                     </div>
                 </a>
@@ -217,13 +162,6 @@
             <a href="{{ route('masukan.create') }}"
                class="bg-white rounded-2xl border border-[#D9E7F4] p-5 shadow-sm hover:shadow-md hover:border-[#1E70D0]/50 transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between group">
                 <div>
-                    {{-- Chat Icon Box --}}
-                    <div class="w-10 h-10 rounded-xl bg-[#EAF2FB] text-[#1E70D0] flex items-center justify-center mb-3 group-hover:bg-[#1E70D0] group-hover:text-white transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-                        </svg>
-                    </div>
-
                     {{-- Card Title --}}
                     <h3 class="font-bold text-[#0F2851] text-sm group-hover:text-[#1E70D0] transition-colors leading-tight">
                         Kritik &amp; Saran
@@ -237,8 +175,8 @@
 
                 {{-- Action Link --}}
                 <div class="flex items-center justify-end mt-5 pt-3 border-t border-gray-100">
-                    <span class="text-xs font-bold text-[#1E70D0] group-hover:translate-x-0.5 transition-transform inline-flex items-center">
-                        Buka &gt;
+                    <span class="text-xs font-bold text-[#1E70D0]">
+                        Buka
                     </span>
                 </div>
             </a>
