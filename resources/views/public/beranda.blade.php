@@ -26,8 +26,6 @@
                     Cari tahu dokumen yang perlu disiapkan dan urutan loket yang harus dilalui sebelum datang ke SAMSAT Surabaya Timur.
                 </p>
 
-                <a href="{{ route('estimasi.index') }}" class="inline-flex min-h-11 items-center gap-3 rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#0B4DA2] hover:bg-blue-50">Hitung estimasi pajak kendaraan</a>
-
                 {{-- Info Badges --}}
                 <div class="flex flex-wrap items-center gap-2 pt-1">
                     {{-- Clock / Schedule --}}

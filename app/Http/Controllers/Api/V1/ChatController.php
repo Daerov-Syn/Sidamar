@@ -30,7 +30,7 @@ class ChatController extends Controller
 
         $answer = $chat->answer($input['question'], $history, $input['service'] ?? null);
         if ($answer === null) {
-            return response()->json(['error' => ['code' => 'AI_UNAVAILABLE', 'message' => 'Jawaban AI sedang tidak tersedia. Panduan layanan, kalkulator, dan kontak petugas tetap bisa digunakan.',
+            return response()->json(['error' => ['code' => 'AI_UNAVAILABLE', 'message' => 'Jawaban AI sedang tidak tersedia. Anda dapat membuka panduan layanan atau menghubungi petugas.',
             ]], 503);
         }
 

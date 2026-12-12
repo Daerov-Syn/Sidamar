@@ -14,7 +14,7 @@ class MasukanController extends Controller
         $komentar = Masukan::query()
             ->where('terpublikasi', true)
             ->orderByDesc('id')
-            ->simplePaginate(10, ['id', 'isi', 'created_at'])
+            ->simplePaginate(10, ['id', 'nama', 'tampilkan_nama', 'isi', 'created_at'])
             ->fragment('komentar');
 
         return view('public.masukan', compact('komentar'));

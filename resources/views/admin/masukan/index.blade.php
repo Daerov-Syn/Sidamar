@@ -117,13 +117,30 @@
                             </div>
                         </div>
                     </form>
-                    <form method="POST" action="{{ route('admin.masukan.update-publikasi', $m->id) }}" class="mt-2">
+                    <form method="POST" action="{{ route('admin.masukan.update-publikasi', $m->id) }}" class="mt-2 space-y-2">
                         @csrf
                         @method('PATCH')
-                        <button type="submit" name="terpublikasi" value="{{ $m->terpublikasi ? '0' : '1' }}"
-                                class="text-xs font-semibold text-[#0B4DA2] hover:underline">
-                            {{ $m->terpublikasi ? 'Sembunyikan dari publik' : 'Tampilkan ke publik' }}
-                        </button>
+                        @if(filled($m->nama))
+                            <label class="flex items-center gap-2 text-xs text-slate-600">
+                                <input type="checkbox" name="tampilkan_nama" value="1" @checked($m->tampilkan_nama)
+                                       class="size-4 shrink-0 accent-[#0B4DA2]">
+                                Pengirim setuju namanya ditampilkan
+                            </label>
+                        @endif
+                        <div class="flex flex-wrap gap-x-3 gap-y-2">
+                            @if(!$m->terpublikasi || filled($m->nama))
+                                <button type="submit" name="terpublikasi" value="1"
+                                        class="text-xs font-semibold text-[#0B4DA2] hover:underline">
+                                    {{ $m->terpublikasi ? 'Simpan tampilan nama' : 'Tampilkan ke publik' }}
+                                </button>
+                            @endif
+                            @if($m->terpublikasi)
+                                <button type="submit" name="terpublikasi" value="0"
+                                        class="text-xs font-semibold text-[#0B4DA2] hover:underline">
+                                    Sembunyikan dari publik
+                                </button>
+                            @endif
+                        </div>
                     </form>
                 </div>
             </div>

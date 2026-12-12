@@ -40,7 +40,7 @@
         </div>
 
         {{-- Main Navbar --}}
-        <nav class="bg-[#0B4DA2] text-white shadow-md sticky top-0 z-50" x-data="{ mobileOpen: false }">
+        <nav class="bg-[#0B4DA2] text-white shadow-md sticky top-0 z-50" x-data="publicNavbar">
             <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between py-3.5">
                     {{-- Logo & Brand Text --}}
@@ -57,17 +57,60 @@
                     </a>
 
                     <div class="hidden md:flex items-center gap-1.5">
-                        @if(request()->routeIs('layanan.*'))
-                            <a href="{{ route('beranda') }}"
-                               class="mr-2 px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition-colors inline-flex items-center gap-1 border border-white/20 shadow-sm">
-                                <span>Kembali</span>
-                            </a>
-                        @endif
                         <a href="{{ route('beranda') }}"
                            class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-200 {{ request()->routeIs('beranda') ? 'bg-white text-[#0B4DA2] font-bold shadow-sm' : 'text-blue-100 hover:text-white hover:bg-white/15 font-semibold' }}">
                             Beranda
                         </a>
-                        <a href="{{ route('estimasi.index') }}" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold {{ request()->routeIs('estimasi.*') ? 'bg-white text-[#0B4DA2]' : 'text-blue-100 hover:bg-white/15' }}">Estimasi Pajak</a>
+
+                        {{-- Shortcut Dropdown Jenis Layanan --}}
+                        <div class="relative" x-on:click.outside="closeLayanan()" x-on:keydown.escape.window="closeLayanan()">
+                            <button type="button"
+                                    x-on:click="toggleLayanan()"
+                                    aria-haspopup="true"
+                                    :aria-expanded="layananOpen"
+                                    class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-200 inline-flex items-center gap-1.5 cursor-pointer {{ request()->routeIs('layanan.*') ? 'bg-white text-[#0B4DA2] font-bold shadow-sm' : 'text-blue-100 hover:text-white hover:bg-white/15 font-semibold' }}">
+                                <span>Jenis Layanan</span>
+                                <svg class="w-3.5 h-3.5 transition-transform duration-200" :class="chevronClass" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+
+                            <div x-show="layananOpen"
+                                 x-cloak
+                                 x-transition
+                                 role="menu"
+                                 aria-label="Daftar Jenis Layanan"
+                                 class="absolute right-0 mt-2 w-72 max-h-[75vh] overflow-y-auto rounded-xl bg-white text-gray-800 shadow-xl border border-[#D9E7F4] py-2 z-50">
+                                <div class="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                                    Pilih Jenis Layanan
+                                </div>
+                                @forelse($navLayanan ?? [] as $service)
+                                    @php
+                                        $isCurrentService = request()->routeIs('layanan.show') && request()->route('slug') === $service['slug'];
+                                    @endphp
+                                    <a href="{{ route('layanan.show', $service['slug']) }}"
+                                       role="menuitem"
+                                       class="flex items-center justify-between gap-3 px-4 py-2.5 text-left transition-colors {{ $isCurrentService ? 'bg-[#EBF3FC] text-[#0B4DA2]' : 'hover:bg-[#EEF5FB] text-gray-800' }}">
+                                        <div class="min-w-0">
+                                            <span class="block text-xs font-bold leading-tight {{ $isCurrentService ? 'text-[#0B4DA2]' : 'text-[#0F2851]' }}">
+                                                {{ $service['nama'] }}
+                                            </span>
+                                            @if(!empty($service['deskripsi']))
+                                                <span class="block text-[11px] text-gray-500 mt-0.5 truncate">
+                                                    {{ $service['deskripsi'] }}
+                                                </span>
+                                            @endif
+                                        </div>
+                                        <svg class="w-4 h-4 shrink-0 {{ $isCurrentService ? 'text-[#0B4DA2]' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                        </svg>
+                                    </a>
+                                @empty
+                                    <p class="px-4 py-2 text-xs text-gray-500">Belum ada layanan tersedia.</p>
+                                @endforelse
+                            </div>
+                        </div>
+
                         <a href="{{ route('masukan.create') }}"
                            class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-200 {{ request()->routeIs('masukan.*') ? 'bg-white text-[#0B4DA2] font-bold shadow-sm' : 'text-blue-100 hover:text-white hover:bg-white/15 font-semibold' }}">
                             Kritik &amp; Saran
@@ -75,9 +118,9 @@
                     </div>
 
                     {{-- Mobile menu button --}}
-                    <button x-on:click="mobileOpen = !mobileOpen"
+                    <button x-on:click="toggleMobile()"
                             class="md:hidden p-2 rounded-lg hover:bg-white/10 transition-colors text-white"
-                            aria-label="Menu" aria-expanded="mobileOpen">
+                            aria-label="Menu" :aria-expanded="mobileOpen">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
@@ -86,18 +129,36 @@
             </div>
 
             {{-- Mobile Drawer --}}
-            <div x-show="mobileOpen" x-transition class="md:hidden border-t border-blue-400/20 bg-[#09418A] px-4 py-3 space-y-1">
-                @if(request()->routeIs('layanan.*'))
-                    <a href="{{ route('beranda') }}"
-                       class="block px-3 py-2 rounded-lg text-sm font-bold text-accent-yellow hover:bg-white/10 mb-1 border-b border-blue-400/20">
-                        Kembali ke Beranda
-                    </a>
-                @endif
+            <div x-show="mobileOpen" x-cloak x-transition class="md:hidden border-t border-blue-400/20 bg-[#09418A] px-4 py-3 space-y-1">
                 <a href="{{ route('beranda') }}"
                    class="block px-3 py-2 rounded-lg text-sm transition-all duration-200 {{ request()->routeIs('beranda') ? 'bg-white text-[#0B4DA2] font-bold shadow-sm' : 'text-white hover:bg-white/10' }}">
                     Beranda
                 </a>
-                <a href="{{ route('estimasi.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('estimasi.*') ? 'bg-white text-[#0B4DA2]' : 'text-white hover:bg-white/10' }}">Estimasi Pajak</a>
+
+                {{-- Mobile Shortcut Jenis Layanan --}}
+                <div>
+                    <button type="button"
+                            x-on:click="toggleMobileLayanan()"
+                            :aria-expanded="mobileLayananOpen"
+                            class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-all duration-200 {{ request()->routeIs('layanan.*') ? 'bg-white text-[#0B4DA2] font-bold shadow-sm' : 'text-white hover:bg-white/10 font-semibold' }}">
+                        <span>Jenis Layanan</span>
+                        <svg class="w-4 h-4 transition-transform duration-200" :class="mobileChevronClass" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div x-show="mobileLayananOpen" x-cloak class="mt-1 ml-3 pl-3 border-l border-blue-400/30 space-y-1">
+                        @foreach($navLayanan ?? [] as $service)
+                            @php
+                                $isCurrentService = request()->routeIs('layanan.show') && request()->route('slug') === $service['slug'];
+                            @endphp
+                            <a href="{{ route('layanan.show', $service['slug']) }}"
+                               class="block px-3 py-1.5 rounded-lg text-xs transition-colors {{ $isCurrentService ? 'bg-white/20 text-white font-bold' : 'text-blue-100 hover:text-white hover:bg-white/10' }}">
+                                {{ $service['nama'] }}
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+
                 <a href="{{ route('masukan.create') }}"
                    class="block px-3 py-2 rounded-lg text-sm transition-all duration-200 {{ request()->routeIs('masukan.*') ? 'bg-white text-[#0B4DA2] font-bold shadow-sm' : 'text-white hover:bg-white/10' }}">
                     Kritik &amp; Saran
@@ -149,9 +210,9 @@
                 <div>
                     <h4 class="text-xs font-bold tracking-wider text-blue-200 uppercase mb-3">JAM LAYANAN</h4>
                     <div class="space-y-1.5 text-xs text-blue-100">
-                        <p>Senin – Kamis: 08.00 – 14.00 WIB</p>
+                        <p>Senin – Kamis: 08.00 – 13.00 WIB</p>
                         <p>Jumat: 08.00 – 11.00 WIB</p>
-                        <p>Sabtu: 08.00 – 14.00 WIB</p>
+                        <p>Sabtu: 08.00 – 13.00 WIB</p>
                     </div>
                 </div>
             </div>

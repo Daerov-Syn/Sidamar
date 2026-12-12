@@ -82,6 +82,28 @@ class ServiceMapTest extends TestCase
             ->assertDontSeeText('Lihat Alur di Denah');
     }
 
+    public function test_workflow_migration_updates_existing_steps_and_preserves_other_services(): void
+    {
+        $service = Layanan::where('slug', 'mutasi-keluar')->firstOrFail();
+        $service->langkah()->delete();
+        $service->langkah()->create(['urutan' => 1, 'teks' => 'Tahap lama']);
+        $other = Layanan::where('slug', 'bbn-intern')->firstOrFail();
+        $other->langkah()->where('urutan', 1)->update(['teks' => 'Arahan pengelola']);
+
+        $this->artisan('migrate', [
+            '--path' => 'database/migrations/2026_12_12_000005_update_mutasi_lapor_jual_and_kendaraan_baru_steps.php',
+        ])->assertExitCode(0);
+
+        $this->assertSame([
+            'Cek fisik kendaraan', 'Serahkan berkas ke loket ERI dan ambil nomor antrean',
+            'Tunggu panggilan, lalu ambil kembali berkas', 'Minta formulir untuk layanan yang dipilih',
+            'Tanya pemandu jika membutuhkan bantuan (opsional)', 'Verifikasi data kendaraan melalui ERI',
+            'Urus berkas fiskal mutasi keluar', 'Bayar kewajiban mutasi keluar',
+            'Datangi gudang STNK dan KI di lantai 3', 'Selesaikan pengurusan mutasi keluar',
+        ], $service->langkah()->pluck('teks')->all());
+        $this->assertSame('Arahan pengelola', $other->langkah()->first()->teks);
+    }
+
     public function test_homepage_links_to_details_and_feedback_portal(): void
     {
         $response = $this->get(route('beranda'));
@@ -104,7 +126,7 @@ class ServiceMapTest extends TestCase
         $this->seed(LayananSeeder::class);
 
         $this->assertDatabaseCount('layanan', 7);
-        $this->assertDatabaseCount('layanan_langkah', 48);
+        $this->assertDatabaseCount('layanan_langkah', 69);
         $this->assertDatabaseCount('layanan_berkas', 33);
         $this->assertFalse($service->fresh()->terpublikasi);
         $this->assertSame('Arahan pengelola', $service->langkah()->first()->teks);

@@ -2,10 +2,13 @@
 
 namespace App\Providers;
 
+use App\Models\Layanan;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\View\View as BladeView;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -15,6 +18,10 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->ensureViteHotFileIsValid();
         $this->configureRateLimiting();
+
+        View::composer('layouts.public', function (BladeView $view): void {
+            $view->with('navLayanan', Layanan::ringkasanTerpublikasi());
+        });
     }
 
     /**
@@ -45,18 +52,6 @@ class AppServiceProvider extends ServiceProvider
     protected function configureRateLimiting(): void
     {
         RateLimiter::for('chat', fn (Request $request): Limit => Limit::perMinute(8)->by($request->ip()));
-
-        // Kalkulasi: 20 per menit per IP
-        RateLimiter::for('kalkulasi', function (Request $request) {
-            return Limit::perMinute(20)->by($request->ip())->response(function () {
-                return response()->json([
-                    'error' => [
-                        'code'    => 'RATE_LIMIT',
-                        'message' => 'Terlalu banyak permintaan. Coba lagi sebentar.',
-                    ],
-                ], 429);
-            });
-        });
 
         // Masukan web: 3 per jam per IP
         RateLimiter::for('masukan', function (Request $request) {

@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\V1\KalkulasiController;
 use App\Http\Controllers\Api\V1\JenisKendaraanController;
 use App\Http\Controllers\Api\V1\PromoController;
 use App\Http\Controllers\Api\V1\LayananController;
@@ -19,11 +18,6 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
     Route::post('/chat', ChatController::class)
         ->middleware('throttle:chat')
         ->name('chat');
-
-    // Kalkulasi estimasi PKB
-    Route::post('/kalkulasi', [KalkulasiController::class, 'hitung'])
-        ->middleware('throttle:kalkulasi')
-        ->name('kalkulasi');
 
     // Referensi data
     Route::get('/jenis-kendaraan', [JenisKendaraanController::class, 'index'])

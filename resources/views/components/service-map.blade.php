@@ -16,7 +16,7 @@
             <div>
                 <p class="service-map-eyebrow">PANDUAN KUNJUNGAN</p>
                 <h2 id="service-map-title">Alur Layanan di Denah</h2>
-                <p>Ikuti nomor tahap untuk mengetahui tujuan berikutnya.</p>
+                <p>Pilih nomor pada denah atau daftar tahap untuk melihat petunjuk layanan.</p>
             </div>
             <button type="button" class="service-map-close" x-on:click="closeMap()" aria-label="Tutup denah" autofocus>×</button>
         </header>
@@ -34,7 +34,8 @@
                                 <span class="service-map-number" x-text="index + 1"></span>
                                 <span>
                                     <strong x-text="step.teks"></strong>
-                                    <small x-text="step.kode_loket"></small>
+                                    <small x-show="step.keterangan" x-text="step.keterangan"></small>
+                                    <small x-show="step.kode_loket" x-text="step.kode_loket"></small>
                                     <small x-show="locationPending(index)">Lokasi belum tercatat</small>
                                 </span>
                             </button>
@@ -51,30 +52,43 @@
                     <span class="service-map-mode" x-text="mode"></span>
                 </div>
 
-                <div class="service-map-stage" :aria-busy="loading">
-                    <div class="service-map-canvas" x-ref="canvas"></div>
-                    <div class="service-map-pins" x-ref="pins">
-                        <template x-for="location in locations" :key="location.key">
-                            <div class="service-map-pin" data-map-pin :class="{ 'is-active': currentLocation.key === location.key }">
-                                <span class="service-map-pin-name" x-text="location.name"></span>
-                                <div class="service-map-pin-buttons">
-                                    <template x-for="index in location.steps" :key="index">
-                                        <button type="button" x-on:click="selectStep(index)"
-                                                :aria-label="'Langkah ' + (index + 1) + ', ' + steps[index].teks"
-                                                :aria-pressed="activeIndex === index"
-                                                :class="{ 'is-active': activeIndex === index }" x-text="index + 1"></button>
-                                    </template>
+                <figure class="service-map-guide">
+                    <figcaption class="service-map-current" aria-live="polite" aria-atomic="true">
+                        <div class="service-map-current-title">
+                            <span class="service-map-number" x-text="activeIndex + 1"></span>
+                            <h4 x-text="currentStep.teks"></h4>
+                            <span class="service-map-code" x-show="currentStep.kode_loket" x-text="currentStep.kode_loket"></span>
+                        </div>
+                        <p class="service-map-activity" x-show="currentStep.keterangan" x-text="currentStep.keterangan"></p>
+                        <p class="service-map-location" x-show="route.length"
+                           x-text="currentLocation.mapped ? 'Lokasi pada denah · ' + currentLocation.name : 'Lokasi belum tercatat'"></p>
+                        <p class="service-map-next" x-text="nextStep ? 'Tahap berikutnya · ' + nextStep.teks : 'Tahap terakhir layanan ini.'"></p>
+                    </figcaption>
+                    <div class="service-map-stage" :aria-busy="loading">
+                        <div class="service-map-canvas" x-ref="canvas"></div>
+                        <div class="service-map-pins" x-ref="pins">
+                            <template x-for="location in locations" :key="location.key">
+                                <div class="service-map-pin" data-map-pin :class="{ 'is-active': currentLocation.key === location.key }">
+                                    <span class="service-map-pin-name" x-text="location.pinLabel"></span>
+                                    <div class="service-map-pin-buttons">
+                                        <template x-for="index in location.steps" :key="index">
+                                            <button type="button" x-on:click="selectStep(index)"
+                                                    :aria-label="'Langkah ' + (index + 1) + ', ' + steps[index].teks"
+                                                    :aria-pressed="activeIndex === index"
+                                                    :class="{ 'is-active': activeIndex === index }" x-text="index + 1"></button>
+                                        </template>
+                                    </div>
                                 </div>
-                            </div>
-                        </template>
+                            </template>
+                        </div>
+                        <div class="service-map-tools" role="group" aria-label="Kontrol tampilan denah">
+                            <button type="button" x-on:click="zoom(1.3)" aria-label="Perbesar denah">+</button>
+                            <button type="button" x-on:click="zoom(1 / 1.3)" aria-label="Perkecil denah">−</button>
+                            <button type="button" x-on:click="overview()">Lihat Seluruh Rute</button>
+                        </div>
+                        <p class="service-map-loading" x-show="loading">Memuat denah…</p>
                     </div>
-                    <div class="service-map-tools" role="group" aria-label="Kontrol tampilan denah">
-                        <button type="button" x-on:click="zoom(1.3)" aria-label="Perbesar denah">+</button>
-                        <button type="button" x-on:click="zoom(1 / 1.3)" aria-label="Perkecil denah">−</button>
-                        <button type="button" x-on:click="overview()">Lihat Seluruh Rute</button>
-                    </div>
-                    <p class="service-map-loading" x-show="loading">Memuat denah…</p>
-                </div>
+                </figure>
 
                 <div class="service-map-caption">
                     <p><strong>Ilustrasi alur layanan</strong> · Nomor pada penanda mengikuti urutan langkah layanan.</p>
@@ -90,33 +104,21 @@
                     </details>
                 </div>
 
-                <section class="service-map-current" aria-label="Rincian langkah aktif">
-                    <div class="service-map-current-title">
-                        <span class="service-map-number" x-text="activeIndex + 1"></span>
-                        <div>
-                            <p x-text="activeIndex === 0 ? 'Mulai di sini' : 'Tujuan tahap ini'"></p>
-                            <h4 x-text="currentStep.teks"></h4>
-                        </div>
-                        <span class="service-map-code" x-show="currentStep.kode_loket" x-text="currentStep.kode_loket"></span>
-                    </div>
-                    <p class="service-map-activity" x-text="currentStep.keterangan || currentStep.teks"></p>
-                    <p class="service-map-location" x-text="currentLocation.mapped ? 'Lokasi pada denah · ' + currentLocation.name : 'Lokasi belum tercatat'"></p>
-                    <details class="service-map-documents">
-                        <summary>Berkas yang perlu disiapkan untuk <span x-text="service.nama"></span> (<span x-text="service.berkas.length"></span>)</summary>
-                        <p>Persyaratan umum layanan. Rincian berkas per tahap belum tersedia.</p>
-                        <ul>
-                            <template x-for="(document, index) in service.berkas" :key="index">
-                                <li>
-                                    <strong x-text="document.teks"></strong>
-                                    <span x-show="document.wajib_asli" class="service-map-document-badge">Asli</span>
-                                    <span x-show="document.fotokopi" x-text="document.fotokopi" class="service-map-document-badge"></span>
-                                    <small x-show="document.keterangan" x-text="document.keterangan"></small>
-                                </li>
-                            </template>
-                        </ul>
-                        <p x-show="!service.berkas.length">Belum ada persyaratan berkas yang tercatat.</p>
-                    </details>
-                </section>
+                <details class="service-map-documents">
+                    <summary>Berkas yang perlu disiapkan untuk <span x-text="service.nama"></span> (<span x-text="service.berkas.length"></span>)</summary>
+                    <p>Persyaratan umum layanan. Rincian berkas per tahap belum tersedia.</p>
+                    <ul>
+                        <template x-for="(document, index) in service.berkas" :key="index">
+                            <li>
+                                <strong x-text="document.teks"></strong>
+                                <span x-show="document.wajib_asli" class="service-map-document-badge">Asli</span>
+                                <span x-show="document.fotokopi" x-text="document.fotokopi" class="service-map-document-badge"></span>
+                                <small x-show="document.keterangan" x-text="document.keterangan"></small>
+                            </li>
+                        </template>
+                    </ul>
+                    <p x-show="!service.berkas.length">Belum ada persyaratan berkas yang tercatat.</p>
+                </details>
 
                 <div class="service-map-navigation">
                     <button type="button" x-on:click="selectStep(activeIndex - 1)" :disabled="activeIndex === 0">Sebelumnya</button>

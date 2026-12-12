@@ -54,6 +54,9 @@ test('physical inspection highlights both vehicle areas from the asset', () => {
     assert.deepEqual(result.locations[0].placeIds, ['1', '2']);
     assert.equal(result.locations[0].mapped, true);
     assert.equal(result.locations[0].name, 'Area Cek Fisik Roda 2 / Roda 4');
+    const motorcycleBay = physicalAreas.find(place => place.id === '2');
+    assert.equal(result.locations[0].x, motorcycleBay.x + motorcycleBay.width / 2);
+    assert.equal(result.locations[0].z, motorcycleBay.z + motorcycleBay.depth / 2);
 });
 
 function installFallbackEnvironment() {

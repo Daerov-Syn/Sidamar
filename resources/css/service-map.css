@@ -40,7 +40,8 @@
 .service-map-heading { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .service-map-heading h3 { font-size: 14px; font-weight: 700; }
 .service-map-mode { padding: 4px 9px; border-radius: 6px; background: #eaf3ff; color: #1e70d0; font-size: 11px; font-weight: 800; }
-.service-map-stage { height: 390px; position: relative; overflow: hidden; border-radius: 16px; border: 1px solid #d4e4f2; background: #edf5fc; }
+.service-map-guide { margin: 0; overflow: hidden; border-radius: 16px; border: 1px solid #d4e4f2; }
+.service-map-stage { height: 390px; position: relative; overflow: hidden; background: #edf5fc; }
 .service-map-canvas, .service-map-pins { position: absolute; inset: 0; }
 .service-map-canvas canvas { position: absolute; inset: 0; display: block; }
 .service-map-pins { pointer-events: none; overflow: hidden; }
@@ -61,12 +62,12 @@
 .service-map-area-key { margin-top: 6px; }
 .service-map-area-key summary { cursor: pointer; padding: 8px 0; color: #0b4da2; font-weight: 700; }
 .service-map-area-key ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 5px 16px; padding-bottom: 10px; }
-.service-map-current { padding: 18px; border: 1px solid #d6e6f5; border-radius: 14px; background: #f8fbff; }
+.service-map-current { padding: 14px 18px; border-bottom: 1px solid #d6e6f5; background: #f8fbff; overflow-wrap: anywhere; }
 .service-map-current-title { display: flex; align-items: center; gap: 12px; }
-.service-map-current-title p { font-size: 10px; color: #1e70d0; font-weight: 700; margin-bottom: 2px; }
 .service-map-current-title h4 { font-size: 15px; font-weight: 800; }
 .service-map-code { margin-left: auto; font-size: 10px; font-weight: 700; padding: 4px 8px; background: #e4effb; border-radius: 5px; }
-.service-map-activity { margin-top: 12px; font-size: 13px; line-height: 1.7; color: #475569; }
+.service-map-activity { margin-top: 6px; font-size: 14px; line-height: 1.5; color: #334155; }
+.service-map-next { margin-top: 6px; font-size: 12px; font-weight: 700; color: #0b4da2; }
 .service-map-location { margin-top: 6px; color: #64748b; font-size: 11px; line-height: 1.6; }
 .service-map-documents { margin-top: 14px; padding-top: 12px; border-top: 1px solid #dce8f2; font-size: 12px; }
 .service-map-documents summary { cursor: pointer; font-weight: 700; padding: 8px 0; }

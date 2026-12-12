@@ -7,9 +7,6 @@ const examples = {
         'sampai pukul berapa', 'buka hari sabtu minggu', 'hari jumat buka', 'jam berapa loket dibuka'],
     location: ['di mana alamat kantor', 'lokasi samsat', 'di jalan apa', 'kantornya sebelah mana',
         'alamatnya di mana', 'di manakah letak gedung', 'manyar dimana'],
-    tax: ['berapa pajak motor saya', 'hitung estimasi pajak kendaraan', 'kalkulator simulasi pajak',
-        'berapa nominal pkb', 'cara cek tagihan pajak', 'estimasi tunggakan', 'dasar pengenaan pajak', 'opsen pkb',
-        'berapa nilai pajak mobil', 'berapa biaya pajak tahunan', 'menghitung estimasi pajak', 'hitungkan pajak saya'],
     contact: ['hubungi petugas', 'nomor telepon kontak', 'bagaimana menghubungi samsat'],
 };
 
@@ -114,22 +111,13 @@ export function interpret(question, catalog, context = {}) {
     if (explanation || /\b(pemutihan|libur|lebaran|tanggal merah|jadwal khusus|luar provinsi)\b/.test(fullQuestion)) {
         return { topic: 'unknown', service };
     }
-    const estimate = /\b((meng)?hitung(kan)?|estimasi|simulasi|kalkulator)\b/.test(fullQuestion)
-        || /\bberapa\b.*\b(pajak|pkb)\b.*\b(saya|sya|motor|mobil)\b/.test(fullQuestion);
-    if (estimate && (/\b(pkb|opsen|pajak (?:kendaraan|motor|mobil|saya))\b/.test(fullQuestion)
-        || fullQuestion === 'buka kalkulator' || fullQuestion === 'bagaimana cara menghitung estimasi pajak')) {
-        return { topic: 'tax', service };
-    }
     const officeQuestion = /^(?:di mana alamat kantornya|sampai pukul berapa|jam berapa buka|jam buka|jam operasional|nomor telepon petugas|alamat kantornya)$/.test(fullQuestion);
     if (!service && !officeQuestion && !/\b(samsat|manyar|stnk|bpkb|loket|pkb|swdkllj)\b/.test(fullQuestion)) {
         return { topic: 'unknown', service };
     }
     const intent = classify(query);
     const topic = intent.score >= .3 ? intent.value : 'unknown';
-    if (topic === 'tax') {
-        return { topic: 'unknown', service };
-    }
-    if (/\b(berapa lama|durasi|lama proses|biaya|tarif)\b/.test(query) && topic !== 'tax') {
+    if (/\b(berapa lama|durasi|lama proses|biaya|tarif)\b/.test(query)) {
         return { topic: 'unknown', service };
     }
     if (/\b(syarat|persyaratan|dokumen|berkas)\b/.test(query) && /\b(alur|langkah|prosedur)\b/.test(query)) {

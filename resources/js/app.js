@@ -4,6 +4,29 @@ import serviceDetail from './service-detail';
 import sidamarChat from './sidamar-chat';
 
 window.Alpine = Alpine;
+Alpine.data('publicNavbar', () => ({
+    mobileOpen: false,
+    layananOpen: false,
+    mobileLayananOpen: false,
+    toggleMobile() {
+        this.mobileOpen = !this.mobileOpen;
+    },
+    toggleLayanan() {
+        this.layananOpen = !this.layananOpen;
+    },
+    closeLayanan() {
+        this.layananOpen = false;
+    },
+    toggleMobileLayanan() {
+        this.mobileLayananOpen = !this.mobileLayananOpen;
+    },
+    get chevronClass() {
+        return this.layananOpen ? 'rotate-180' : '';
+    },
+    get mobileChevronClass() {
+        return this.mobileLayananOpen ? 'rotate-180' : '';
+    },
+}));
 Alpine.data('serviceMap', serviceMap);
 Alpine.data('serviceDetail', serviceDetail);
 Alpine.data('sidamarChat', sidamarChat);

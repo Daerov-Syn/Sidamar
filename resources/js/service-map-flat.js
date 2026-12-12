@@ -3,10 +3,11 @@ export function createFlatMap({ host, pins, places, locations, route }) {
     canvas.setAttribute('aria-hidden', 'true');
     host.append(canvas);
     const context = canvas.getContext('2d');
-    const worldWidth = Math.max(22.5, ...locations.map((location) => location.x + 2));
+    const worldWidth = 24;
+    const overviewCenter = { x: worldWidth / 2, z: 4.45 };
     let activeIndex = 0;
     let zoom = 1;
-    let center = { x: worldWidth / 2, z: 3.15 };
+    let center = overviewCenter;
 
     function draw() {
         const width = host.clientWidth;
@@ -31,25 +32,26 @@ export function createFlatMap({ host, pins, places, locations, route }) {
             context.strokeRect(left, top, w * scale, d * scale);
         }
 
-        function label(text, x, z, color = '#526c87') {
+        function label(text, x, z, color = '#526c87', maxWidth = width) {
             const [left, top] = project(x, z);
             context.font = '600 12px Inter, sans-serif';
             context.textAlign = 'center';
             context.fillStyle = color;
-            context.fillText(text, left, top);
+            context.fillText(text, left, top, maxWidth);
         }
 
         if (places.length) {
-            rectangle(0.36, 1.08, 17.08, 3.5, '#ffffff');
-            label('GEDUNG PELAYANAN', 8.8, 0.65);
-            label('AREA LUAR', 20, 0.65);
-            label('Pintu masuk', 8.75, 5.2, '#0b4da2');
-            label('Pintu keluar', 6.3, 5.2);
+            rectangle(1.65, 0.60, 17.2, 4.95, '#ffffff');
+            label('GEDUNG PELAYANAN', 10.25, 0.45);
+            label('AREA LUAR', 21.5, 0.55);
+            label('Masuk Bank Jatim', 2.56, 5.85);
+            label('Pintu masuk', 9.52, 5.85, '#0b4da2');
+            label('Pintu keluar', 7.30, 5.85);
             places.forEach((place) => {
                 const location = route[activeIndex]?.location;
                 const active = location?.placeId === place.id || location?.placeIds.includes(place.id);
                 rectangle(place.x, place.z, place.width, place.depth, active ? '#1677ff' : '#e0edf8');
-                label(place.id, place.x + place.width / 2, place.z + place.depth / 2, active ? '#ffffff' : '#526c87');
+                label(place.label || place.id, place.x + place.width / 2, place.z + place.depth / 2, active ? '#ffffff' : '#526c87', place.width * scale);
             });
         }
 
@@ -93,13 +95,13 @@ export function createFlatMap({ host, pins, places, locations, route }) {
                 center = route[index].location;
                 zoom = host.clientWidth < 600 ? 2.8 : 1.7;
             } else if (focus) {
-                center = { x: worldWidth / 2, z: 3.15 };
+                center = overviewCenter;
                 zoom = 1;
             }
             draw();
         },
         overview() {
-            center = { x: worldWidth / 2, z: 3.15 };
+            center = overviewCenter;
             zoom = 1;
             draw();
         },

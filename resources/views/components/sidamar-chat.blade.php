@@ -1,7 +1,5 @@
 @props(['layanan'])
 @php
-    use App\Services\KalkulasiService;
-
     $panduan = config('panduan_layanan');
     $catalog = $layanan->map(fn ($service) => [
         'name' => $service['nama'],
@@ -14,7 +12,6 @@
 
 <div x-data="sidamarChat" data-catalog="{{ $catalog->toJson() }}"
      data-chat="{{ route('api.v1.chat', [], false) }}"
-     data-estimate="{{ route('estimasi.index', [], false) }}" data-calculate="{{ route('api.v1.kalkulasi', [], false) }}"
      class="md:col-span-5 flex justify-end">
     <button type="button" class="sidamar-launcher" x-ref="launcher" x-on:click="openChat"
             aria-haspopup="dialog" aria-controls="sidamar-dialog" aria-label="Tanya SiDamar, buka percakapan">
@@ -81,22 +78,6 @@
                     <button type="button" class="sidamar-choice" x-text="choice" x-on:click="ask(choice)"></button>
                 </template>
             </div>
-            <form x-show="showEstimate" x-on:submit.prevent="estimate" class="sidamar-bubble mt-3 space-y-3">
-                <label class="block font-semibold">Tipe produksi 2026, kepemilikan pertama
-                    <select x-model="vehicle" required class="input-field mt-1">
-                        <option value="">Pilih tipe kendaraan</option>
-                        @foreach(KalkulasiService::KENDARAAN as $code => $type)
-                            <option value="{{ $code }}">{{ $type['nama'] }}</option>
-                        @endforeach
-                    </select>
-                </label>
-                <label class="block font-semibold">Tanggal pembayaran
-                    <input x-model="paymentDate" type="date" min="{{ KalkulasiService::MULAI }}" max="{{ KalkulasiService::AKHIR }}"
-                           required class="input-field mt-1">
-                </label>
-                <p class="text-xs text-slate-600">Periode simulasi {{ date('d/m/Y', strtotime(KalkulasiService::MULAI)) }} – {{ date('d/m/Y', strtotime(KalkulasiService::AKHIR)) }}.</p>
-                <button type="submit" class="btn-primary" :disabled="busy">Hitung estimasi</button>
-            </form>
             <p role="status" class="mt-2 text-sm text-slate-600" x-text="busy ? 'Menyiapkan jawaban…' : ''"></p>
         </div>
         <form x-on:submit.prevent="send" class="shrink-0 bg-white border-t border-slate-200 p-3">

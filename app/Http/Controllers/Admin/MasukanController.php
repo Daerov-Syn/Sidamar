@@ -33,8 +33,12 @@ class MasukanController extends Controller
 
     public function updatePublikasi(Request $request, Masukan $masukan): RedirectResponse
     {
-        $data = $request->validate(['terpublikasi' => ['required', 'boolean']]);
+        $data = $request->validate([
+            'terpublikasi' => ['required', 'boolean'],
+            'tampilkan_nama' => ['sometimes', 'boolean'],
+        ]);
         $masukan->terpublikasi = (bool) $data['terpublikasi'];
+        $masukan->tampilkan_nama = $masukan->terpublikasi && filled($masukan->nama) && ($data['tampilkan_nama'] ?? false);
         $masukan->save();
 
         return back()->with('success', $masukan->terpublikasi ? 'Komentar ditampilkan di portal publik.' : 'Komentar disembunyikan dari portal publik.');

@@ -24,6 +24,9 @@ export default function serviceMap(service = { nama: '', langkah: [], berkas: []
         get currentStep() {
             return this.steps[this.activeIndex] || {};
         },
+        get nextStep() {
+            return this.steps[this.activeIndex + 1] || null;
+        },
         get currentLocation() {
             return this.route[this.activeIndex]?.location || {};
         },

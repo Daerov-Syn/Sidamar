@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Cache;
 
 class Layanan extends Model
 {
@@ -39,5 +40,20 @@ class Layanan extends Model
     public function scopeTerpublikasi($query)
     {
         return $query->where('terpublikasi', true);
+    }
+
+    /**
+     * Ambil daftar ringkasan layanan terpublikasi yang di-cache untuk beranda dan navigasi.
+     *
+     * @return list<array{slug: string, nama: string, deskripsi: ?string, berkas_count: int, langkah_count: int}>
+     */
+    public static function ringkasanTerpublikasi(): array
+    {
+        return Cache::remember(self::CACHE_RINGKASAN_BERANDA, now()->addMinutes(5), fn (): array => self::terpublikasi()
+            ->select(['slug', 'nama', 'deskripsi'])
+            ->withCount(['berkas', 'langkah'])
+            ->orderBy('id')
+            ->get()
+            ->toArray());
     }
 }

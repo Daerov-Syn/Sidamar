@@ -48,39 +48,45 @@
     "langkah": [
       {
         "urutan": 1,
-        "teks": "Antrian MTC",
+        "teks": "Ambil nomor antrean lapor jual",
         "kode_loket": "MTC",
-        "keterangan": "Ambil nomor antrian di Mesin Antrian"
+        "keterangan": "Ambil nomor antrean di mesin antrean dan tunggu panggilan petugas."
       },
       {
         "urutan": 2,
-        "teks": "Keabsahan VR",
+        "teks": "Serahkan berkas lapor jual untuk diperiksa",
         "kode_loket": "VR",
-        "keterangan": "Verifikasi kelengkapan dokumen lapor jual"
+        "keterangan": "Tunjukkan dokumen persyaratan kepada petugas verifikasi untuk diperiksa kelengkapannya."
       },
       {
         "urutan": 3,
-        "teks": "Formulir Lapor Jual",
+        "teks": "Isi dan tandatangani formulir lapor jual",
         "kode_loket": "FORM",
-        "keterangan": "Isi dan tandatangani formulir lapor jual"
+        "keterangan": "Minta formulir lapor jual di layanan formulir, lalu lengkapi dan tandatangani."
       },
       {
         "urutan": 4,
-        "teks": "Loket ERI",
-        "kode_loket": "ERI",
-        "keterangan": "Proses pemblokiran data kendaraan di sistem ERI"
+        "teks": "Tanya pemandu jika membutuhkan bantuan (opsional)",
+        "kode_loket": "PEMANDU",
+        "keterangan": "Jika bingung, minta bantuan petugas di bagian pemandu."
       },
       {
         "urutan": 5,
-        "teks": "Verifikasi & Validasi",
-        "kode_loket": "VRL",
-        "keterangan": "Konfirmasi data pemblokiran oleh petugas"
+        "teks": "Ajukan pemblokiran kendaraan di loket ERI",
+        "kode_loket": "ERI",
+        "keterangan": "Serahkan formulir dan berkas lapor jual agar petugas memproses pemblokiran di sistem ERI."
       },
       {
         "urutan": 6,
-        "teks": "Penyerahan Bukti",
+        "teks": "Tunggu verifikasi dan validasi pemblokiran",
+        "kode_loket": "VRL",
+        "keterangan": "Tunggu petugas mengonfirmasi hasil pemblokiran kendaraan."
+      },
+      {
+        "urutan": 7,
+        "teks": "Ambil bukti lapor jual",
         "kode_loket": "OUT",
-        "keterangan": "Terima bukti lapor jual yang telah disahkan"
+        "keterangan": "Terima bukti lapor jual yang telah disahkan oleh petugas."
       }
     ]
   },
@@ -133,45 +139,63 @@
     "langkah": [
       {
         "urutan": 1,
-        "teks": "Antrian MTC",
-        "kode_loket": "MTC",
-        "keterangan": "Ambil nomor antrian di Mesin Antrian"
+        "teks": "Cek fisik kendaraan",
+        "kode_loket": "FISIK",
+        "keterangan": "Datang langsung ke area cek fisik sebelum menuju loket."
       },
       {
         "urutan": 2,
-        "teks": "Cek Fisik",
-        "kode_loket": "CF",
-        "keterangan": "Petugas gesek nomor rangka & nomor mesin kendaraan"
+        "teks": "Serahkan berkas ke loket ERI dan ambil nomor antrean",
+        "kode_loket": "ERI",
+        "keterangan": "Serahkan berkas persyaratan layanan ini dan ambil nomor antrean sesuai arahan petugas ERI."
       },
       {
         "urutan": 3,
-        "teks": "Keabsahan Fiskal",
-        "kode_loket": "VR",
-        "keterangan": "Verifikasi kelengkapan berkas fiskal antardaerah"
+        "teks": "Tunggu panggilan, lalu ambil kembali berkas",
+        "kode_loket": "ERI",
+        "keterangan": "Tunggu nomor antrean dipanggil sebelum mengambil kembali berkas di loket ERI."
       },
       {
         "urutan": 4,
-        "teks": "Loket Fiskal Antardaerah",
-        "kode_loket": "FISKAL",
-        "keterangan": "Penerbitan surat keterangan fiskal antardaerah"
+        "teks": "Minta formulir untuk layanan yang dipilih",
+        "kode_loket": "FORM",
+        "keterangan": "Minta formulir di layanan formulir dan lengkapi sesuai arahan petugas."
       },
       {
         "urutan": 5,
-        "teks": "Kasir PNBP",
-        "kode_loket": "KAS",
-        "keterangan": "Pembayaran PNBP penerbitan surat mutasi keluar"
+        "teks": "Tanya pemandu jika membutuhkan bantuan (opsional)",
+        "kode_loket": "PEMANDU",
+        "keterangan": "Jika bingung, minta bantuan petugas di bagian pemandu."
       },
       {
         "urutan": 6,
-        "teks": "Penelitian Berkas Induk",
-        "kode_loket": "PB",
-        "keterangan": "Pemeriksaan pencabutan berkas dari gudang arsip"
+        "teks": "Verifikasi data kendaraan melalui ERI",
+        "kode_loket": "ERI",
+        "keterangan": "Ikuti arahan petugas ERI untuk pemeriksaan keabsahan hasil cek fisik dan status blokir kendaraan."
       },
       {
         "urutan": 7,
-        "teks": "Pengambilan Berkas Cabutan",
-        "kode_loket": "ARSIP",
-        "keterangan": "Pengambilan bundel berkas cabutan induk mutasi keluar"
+        "teks": "Urus berkas fiskal mutasi keluar",
+        "kode_loket": "FISKAL",
+        "keterangan": "Serahkan berkas mutasi keluar kepada petugas layanan fiskal."
+      },
+      {
+        "urutan": 8,
+        "teks": "Bayar kewajiban mutasi keluar",
+        "kode_loket": "KAS",
+        "keterangan": "Bayar PKB, SWDKLLJ, dan PNBP di kasir sesuai ketetapan."
+      },
+      {
+        "urutan": 9,
+        "teks": "Datangi gudang STNK dan KI di lantai 3",
+        "kode_loket": null,
+        "keterangan": "Bawa berkas ke gudang STNK dan KI di lantai 3 sesuai arahan petugas."
+      },
+      {
+        "urutan": 10,
+        "teks": "Selesaikan pengurusan mutasi keluar",
+        "kode_loket": "MUTASI-KELUAR",
+        "keterangan": "Lanjutkan ke loket mutasi keluar untuk menyelesaikan pengurusan berkas."
       }
     ]
   },
@@ -224,45 +248,69 @@
     "langkah": [
       {
         "urutan": 1,
-        "teks": "Antrian MTC",
-        "kode_loket": "MTC",
-        "keterangan": "Ambil nomor antrian di Mesin Antrian"
+        "teks": "Cek fisik kendaraan",
+        "kode_loket": "FISIK",
+        "keterangan": "Datang langsung ke area cek fisik sebelum menuju loket."
       },
       {
         "urutan": 2,
-        "teks": "Cek Fisik",
-        "kode_loket": "CF",
-        "keterangan": "Petugas gesek nomor rangka & nomor mesin kendaraan"
+        "teks": "Serahkan berkas ke loket ERI dan ambil nomor antrean",
+        "kode_loket": "ERI",
+        "keterangan": "Serahkan berkas persyaratan layanan ini dan ambil nomor antrean sesuai arahan petugas ERI."
       },
       {
         "urutan": 3,
-        "teks": "Penelitian Berkas",
-        "kode_loket": "PB",
-        "keterangan": "Pemeriksaan kelengkapan dokumen mutasi masuk"
+        "teks": "Tunggu panggilan, lalu ambil kembali berkas",
+        "kode_loket": "ERI",
+        "keterangan": "Tunggu nomor antrean dipanggil sebelum mengambil kembali berkas di loket ERI."
       },
       {
         "urutan": 4,
-        "teks": "Isi Formulir",
+        "teks": "Minta formulir untuk layanan yang dipilih",
         "kode_loket": "FORM",
-        "keterangan": "Isi formulir pendaftaran kendaraan baru di wilayah ini"
+        "keterangan": "Minta formulir di layanan formulir dan lengkapi sesuai arahan petugas."
       },
       {
         "urutan": 5,
-        "teks": "Kasir",
-        "kode_loket": "KAS",
-        "keterangan": "Pembayaran PKB dan BBNKB sesuai ketetapan"
+        "teks": "Tanya pemandu jika membutuhkan bantuan (opsional)",
+        "kode_loket": "PEMANDU",
+        "keterangan": "Jika bingung, minta bantuan petugas di bagian pemandu."
       },
       {
         "urutan": 6,
-        "teks": "Penetapan",
-        "kode_loket": "PEN",
-        "keterangan": "Penetapan nomor polisi wilayah Surabaya Timur"
+        "teks": "Verifikasi data kendaraan melalui ERI",
+        "kode_loket": "ERI",
+        "keterangan": "Ikuti arahan petugas ERI untuk pemeriksaan keabsahan hasil cek fisik dan status blokir kendaraan."
       },
       {
         "urutan": 7,
-        "teks": "Penyerahan STNK",
+        "teks": "Daftarkan BPKB untuk mutasi masuk",
+        "kode_loket": "MUTASI-MASUK",
+        "keterangan": "Serahkan berkas pendaftaran BPKB di loket mutasi masuk."
+      },
+      {
+        "urutan": 8,
+        "teks": "Bayar biaya BPKB di Bank BRI",
+        "kode_loket": "A",
+        "keterangan": "Lakukan pembayaran biaya BPKB melalui Bank BRI sesuai tagihan."
+      },
+      {
+        "urutan": 9,
+        "teks": "Daftarkan STNK di wilayah tujuan",
+        "kode_loket": null,
+        "keterangan": "Serahkan berkas mutasi masuk kepada petugas pendaftaran STNK."
+      },
+      {
+        "urutan": 10,
+        "teks": "Bayar kewajiban mutasi masuk",
+        "kode_loket": "KAS",
+        "keterangan": "Bayar BBN-KB, PKB, SWDKLLJ, dan PNBP di kasir sesuai ketetapan."
+      },
+      {
+        "urutan": 11,
+        "teks": "Ambil STNK dan TNKB baru",
         "kode_loket": "P",
-        "keterangan": "Pengambilan STNK baru atas nama pemilik"
+        "keterangan": "Ambil STNK dan TNKB setelah petugas menyatakan selesai di loket P."
       }
     ]
   },
@@ -315,45 +363,57 @@
     "langkah": [
       {
         "urutan": 1,
-        "teks": "Antrian MTC",
-        "kode_loket": "MTC",
-        "keterangan": "Ambil nomor antrian di Mesin Antrian"
+        "teks": "Cek fisik kendaraan",
+        "kode_loket": "FISIK",
+        "keterangan": "Datang langsung ke area cek fisik sebelum menuju loket."
       },
       {
         "urutan": 2,
-        "teks": "Cek Fisik Kendaraan Baru",
-        "kode_loket": "CF",
-        "keterangan": "Pengecekan kondisi fisik kendaraan baru"
+        "teks": "Serahkan berkas ke loket ERI dan ambil nomor antrean",
+        "kode_loket": "ERI",
+        "keterangan": "Serahkan berkas persyaratan layanan ini dan ambil nomor antrean sesuai arahan petugas ERI."
       },
       {
         "urutan": 3,
-        "teks": "Penelitian Berkas",
-        "kode_loket": "PB",
-        "keterangan": "Pemeriksaan kelengkapan dokumen dealer"
+        "teks": "Tunggu panggilan, lalu ambil kembali berkas",
+        "kode_loket": "ERI",
+        "keterangan": "Tunggu nomor antrean dipanggil sebelum mengambil kembali berkas di loket ERI."
       },
       {
         "urutan": 4,
-        "teks": "Isi Formulir STNK",
+        "teks": "Minta formulir untuk layanan yang dipilih",
         "kode_loket": "FORM",
-        "keterangan": "Isi data kendaraan dan identitas pemilik"
+        "keterangan": "Minta formulir di layanan formulir dan lengkapi sesuai arahan petugas."
       },
       {
         "urutan": 5,
-        "teks": "Penetapan",
-        "kode_loket": "PEN",
-        "keterangan": "Penetapan besaran PKB, BBN-KB, dan SWDKLLJ"
+        "teks": "Tanya pemandu jika membutuhkan bantuan (opsional)",
+        "kode_loket": "PEMANDU",
+        "keterangan": "Jika bingung, minta bantuan petugas di bagian pemandu."
       },
       {
         "urutan": 6,
-        "teks": "Kasir",
-        "kode_loket": "KAS",
-        "keterangan": "Pembayaran seluruh komponen pajak dan biaya"
+        "teks": "Verifikasi data kendaraan melalui ERI",
+        "kode_loket": "ERI",
+        "keterangan": "Ikuti arahan petugas ERI untuk pemeriksaan keabsahan hasil cek fisik dan status blokir kendaraan."
       },
       {
         "urutan": 7,
-        "teks": "Penyerahan STNK + BPKB",
+        "teks": "Daftarkan kendaraan baru",
+        "kode_loket": "KB",
+        "keterangan": "Serahkan formulir dan berkas persyaratan di loket pendaftaran kendaraan baru."
+      },
+      {
+        "urutan": 8,
+        "teks": "Bayar pajak dan biaya penerbitan",
+        "kode_loket": "KAS",
+        "keterangan": "Bayar BBN-KB, PKB, SWDKLLJ, dan PNBP di kasir sesuai ketetapan."
+      },
+      {
+        "urutan": 9,
+        "teks": "Ambil STNK dan TNKB baru",
         "kode_loket": "P",
-        "keterangan": "Pengambilan STNK dan BPKB kendaraan baru"
+        "keterangan": "Ambil STNK dan TNKB setelah petugas menyatakan selesai di loket P."
       }
     ]
   },
@@ -399,45 +459,63 @@
     "langkah": [
       {
         "urutan": 1,
-        "teks": "Antrian MTC",
-        "kode_loket": "MTC",
-        "keterangan": "Ambil nomor antrian di Mesin Antrian"
+        "teks": "Cek fisik kendaraan",
+        "kode_loket": "FISIK",
+        "keterangan": "Datang langsung ke area cek fisik sebelum menuju loket."
       },
       {
         "urutan": 2,
-        "teks": "Cek Fisik",
-        "kode_loket": "CF",
-        "keterangan": "Petugas gesek nomor rangka & nomor mesin kendaraan"
+        "teks": "Serahkan berkas ke loket ERI dan ambil nomor antrean",
+        "kode_loket": "ERI",
+        "keterangan": "Serahkan berkas persyaratan layanan ini dan ambil nomor antrean sesuai arahan petugas ERI."
       },
       {
         "urutan": 3,
-        "teks": "Keabsahan VR",
-        "kode_loket": "VR",
-        "keterangan": "Verifikasi surat kehilangan dan dokumen pendukung"
+        "teks": "Tunggu panggilan, lalu ambil kembali berkas",
+        "kode_loket": "ERI",
+        "keterangan": "Tunggu nomor antrean dipanggil sebelum mengambil kembali berkas di loket ERI."
       },
       {
         "urutan": 4,
-        "teks": "Cek BAP Kepolisian",
-        "kode_loket": "BAP",
-        "keterangan": "Konfirmasi laporan kehilangan ke kepolisian"
+        "teks": "Minta formulir untuk layanan yang dipilih",
+        "kode_loket": "FORM",
+        "keterangan": "Minta formulir di layanan formulir dan lengkapi sesuai arahan petugas."
       },
       {
         "urutan": 5,
-        "teks": "Isi Formulir",
-        "kode_loket": "FORM",
-        "keterangan": "Isi formulir permohonan STNK pengganti"
+        "teks": "Tanya pemandu jika membutuhkan bantuan (opsional)",
+        "kode_loket": "PEMANDU",
+        "keterangan": "Jika bingung, minta bantuan petugas di bagian pemandu."
       },
       {
         "urutan": 6,
-        "teks": "Kasir",
-        "kode_loket": "KAS",
-        "keterangan": "Pembayaran biaya penerbitan STNK pengganti"
+        "teks": "Verifikasi data kendaraan melalui ERI",
+        "kode_loket": "ERI",
+        "keterangan": "Lakukan verifikasi data kendaraan sesuai arahan petugas ERI."
       },
       {
         "urutan": 7,
-        "teks": "Penyerahan STNK Baru",
+        "teks": "Proses perpanjangan STNK 5 tahunan",
+        "kode_loket": "L",
+        "keterangan": "Selesaikan pendaftaran dan penetapan di loket L."
+      },
+      {
+        "urutan": 8,
+        "teks": "Bayar PKB dan biaya penerbitan",
+        "kode_loket": "KAS",
+        "keterangan": "Bayar PKB, SWDKLLJ, dan PNBP TNKB/STNK sesuai penetapan di kasir 1-2 atau sesuai arahan petugas."
+      },
+      {
+        "urutan": 9,
+        "teks": "Ambil STNK dan TNKB baru",
         "kode_loket": "P",
-        "keterangan": "Pengambilan STNK pengganti yang telah diterbitkan"
+        "keterangan": "Ambil STNK dan TNKB setelah petugas menyatakan selesai di loket P."
+      },
+      {
+        "urutan": 10,
+        "teks": "Jika nomor polisi berubah, lanjutkan penulisan BPKB",
+        "kode_loket": "Q",
+        "keterangan": "Penulisan BPKB di loket Q diperlukan bila nomor polisi berubah."
       }
     ]
   },
@@ -483,45 +561,63 @@
     "langkah": [
       {
         "urutan": 1,
-        "teks": "Antrian MTC",
-        "kode_loket": "MTC",
-        "keterangan": "Ambil nomor antrian di Mesin Antrian"
+        "teks": "Cek fisik kendaraan",
+        "kode_loket": "FISIK",
+        "keterangan": "Datang langsung ke area cek fisik sebelum menuju loket."
       },
       {
         "urutan": 2,
-        "teks": "Cek Fisik",
-        "kode_loket": "CF",
-        "keterangan": "Petugas gesek nomor rangka & nomor mesin kendaraan"
+        "teks": "Serahkan berkas ke loket ERI dan ambil nomor antrean",
+        "kode_loket": "ERI",
+        "keterangan": "Serahkan berkas persyaratan layanan ini dan ambil nomor antrean sesuai arahan petugas ERI."
       },
       {
         "urutan": 3,
-        "teks": "Keabsahan VR",
-        "kode_loket": "VR",
-        "keterangan": "Verifikasi dokumen dan data kendaraan oleh petugas"
+        "teks": "Tunggu panggilan, lalu ambil kembali berkas",
+        "kode_loket": "ERI",
+        "keterangan": "Tunggu nomor antrean dipanggil sebelum mengambil kembali berkas di loket ERI."
       },
       {
         "urutan": 4,
-        "teks": "Isi Formulir",
+        "teks": "Minta formulir untuk layanan yang dipilih",
         "kode_loket": "FORM",
-        "keterangan": "Isi formulir pengesahan 5 tahunan dengan lengkap"
+        "keterangan": "Minta formulir di layanan formulir dan lengkapi sesuai arahan petugas."
       },
       {
         "urutan": 5,
-        "teks": "Loket PKB Penetapan",
-        "kode_loket": "PKB",
-        "keterangan": "Penetapan besaran pajak 5 tahunan"
+        "teks": "Tanya pemandu jika membutuhkan bantuan (opsional)",
+        "kode_loket": "PEMANDU",
+        "keterangan": "Jika bingung, minta bantuan petugas di bagian pemandu."
       },
       {
         "urutan": 6,
-        "teks": "Kasir",
-        "kode_loket": "KAS",
-        "keterangan": "Pembayaran PKB 5 tahunan, PNBP plat baru & STNK baru"
+        "teks": "Verifikasi data kendaraan melalui ERI",
+        "kode_loket": "ERI",
+        "keterangan": "Lakukan verifikasi data kendaraan sesuai arahan petugas ERI."
       },
       {
         "urutan": 7,
-        "teks": "Penyerahan TNKB + STNK Baru",
+        "teks": "Proses perpanjangan STNK 5 tahunan",
+        "kode_loket": "L",
+        "keterangan": "Selesaikan pendaftaran dan penetapan di loket L."
+      },
+      {
+        "urutan": 8,
+        "teks": "Bayar PKB dan biaya penerbitan",
+        "kode_loket": "KAS",
+        "keterangan": "Bayar PKB, SWDKLLJ, dan PNBP TNKB/STNK sesuai penetapan di kasir 1-2 atau sesuai arahan petugas."
+      },
+      {
+        "urutan": 9,
+        "teks": "Ambil STNK dan TNKB baru",
         "kode_loket": "P",
-        "keterangan": "Pengambilan plat nomor baru dan STNK"
+        "keterangan": "Ambil STNK dan TNKB setelah petugas menyatakan selesai di loket P."
+      },
+      {
+        "urutan": 10,
+        "teks": "Jika nomor polisi berubah, lanjutkan penulisan BPKB",
+        "kode_loket": "Q",
+        "keterangan": "Penulisan BPKB di loket Q diperlukan bila nomor polisi berubah."
       }
     ]
   },
@@ -574,45 +670,75 @@
     "langkah": [
       {
         "urutan": 1,
-        "teks": "Antrian MTC",
-        "kode_loket": "MTC",
-        "keterangan": "Ambil nomor antrian di Mesin Antrian"
+        "teks": "Cek fisik kendaraan",
+        "kode_loket": "FISIK",
+        "keterangan": "Datang langsung ke area cek fisik sebelum menuju loket."
       },
       {
         "urutan": 2,
-        "teks": "Cek Fisik",
-        "kode_loket": "CF",
-        "keterangan": "Petugas gesek nomor rangka & nomor mesin kendaraan"
+        "teks": "Serahkan berkas ke loket ERI dan ambil nomor antrean",
+        "kode_loket": "ERI",
+        "keterangan": "Serahkan berkas persyaratan layanan ini dan ambil nomor antrean sesuai arahan petugas ERI."
       },
       {
         "urutan": 3,
-        "teks": "Keabsahan VR",
-        "kode_loket": "VR",
-        "keterangan": "Verifikasi dokumen kepemilikan baru dan lama"
+        "teks": "Tunggu panggilan, lalu ambil kembali berkas",
+        "kode_loket": "ERI",
+        "keterangan": "Tunggu nomor antrean dipanggil sebelum mengambil kembali berkas di loket ERI."
       },
       {
         "urutan": 4,
-        "teks": "Formulir BBN",
-        "kode_loket": "BBN",
-        "keterangan": "Isi formulir permohonan balik nama kendaraan"
+        "teks": "Minta formulir untuk layanan yang dipilih",
+        "kode_loket": "FORM",
+        "keterangan": "Minta formulir di layanan formulir dan lengkapi sesuai arahan petugas."
       },
       {
         "urutan": 5,
-        "teks": "Penelitian Berkas",
-        "kode_loket": "PB",
-        "keterangan": "Pemeriksaan kelengkapan dokumen alih kepemilikan"
+        "teks": "Tanya pemandu jika membutuhkan bantuan (opsional)",
+        "kode_loket": "PEMANDU",
+        "keterangan": "Jika bingung, minta bantuan petugas di bagian pemandu."
       },
       {
         "urutan": 6,
-        "teks": "Kasir",
-        "kode_loket": "KAS",
-        "keterangan": "Pembayaran BBN-KB dan PKB atas nama pemilik baru"
+        "teks": "Verifikasi data kendaraan melalui ERI",
+        "kode_loket": "ERI",
+        "keterangan": "Lakukan verifikasi data kendaraan sesuai arahan petugas ERI."
       },
       {
         "urutan": 7,
-        "teks": "Penyerahan BPKB + STNK Baru",
+        "teks": "Proses penulisan BPKB atas nama pemilik baru",
+        "kode_loket": "Q",
+        "keterangan": "Ikuti proses pendaftaran dan penulisan BPKB di loket Q."
+      },
+      {
+        "urutan": 8,
+        "teks": "Bayar biaya BPKB di Bank BRI",
+        "kode_loket": "A",
+        "keterangan": "Lakukan pembayaran biaya BPKB melalui Bank BRI sesuai tagihan."
+      },
+      {
+        "urutan": 9,
+        "teks": "Selesaikan pendaftaran balik nama",
+        "kode_loket": "C",
+        "keterangan": "Lanjutkan pendaftaran balik nama di loket C."
+      },
+      {
+        "urutan": 10,
+        "teks": "Bayar kewajiban balik nama",
+        "kode_loket": "KAS",
+        "keterangan": "Bayar BBN-KB, PKB, SWDKLLJ, dan PNBP sesuai penetapan di kasir 1-2 atau 3-5."
+      },
+      {
+        "urutan": 11,
+        "teks": "Ambil STNK dan TNKB baru",
         "kode_loket": "P",
-        "keterangan": "Pengambilan dokumen atas nama pemilik baru"
+        "keterangan": "Ambil STNK dan TNKB setelah petugas menyatakan selesai di loket P."
+      },
+      {
+        "urutan": 12,
+        "teks": "Ambil BPKB setelah dinyatakan selesai",
+        "kode_loket": "B",
+        "keterangan": "Pengambilan BPKB mengikuti jadwal dan pemberitahuan petugas di loket B."
       }
     ]
   }

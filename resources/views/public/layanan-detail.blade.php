@@ -18,7 +18,7 @@
             ],
             [
                 'q' => 'Berapa jam pelayanan SAMSAT Manyar?',
-                'a' => 'Senin–Kamis 08.00–13.00 WIB, Jumat 08.00–11.30 WIB, Sabtu 08.00–12.00 WIB.'
+                'a' => 'Senin–Kamis 08.00–13.00 WIB, Jumat 08.00–11.00 WIB, Sabtu 08.00–13.00 WIB.'
             ]
         ]
     ];
@@ -258,9 +258,11 @@
                                                 <span class="text-xs sm:text-sm font-bold text-[#0F2851]">
                                                     {{ $loketName }}
                                                 </span>
-                                                <span class="bg-[#EAF2FB] text-[#1E70D0] text-[10px] font-extrabold px-1.5 py-0.2 rounded font-mono">
-                                                    {{ $loketCode }}
-                                                </span>
+                                                @if($loketCode)
+                                                    <span class="bg-[#EAF2FB] text-[#1E70D0] text-[10px] font-extrabold px-1.5 py-0.2 rounded font-mono">
+                                                        {{ $loketCode }}
+                                                    </span>
+                                                @endif
                                             </div>
                                             <p class="text-[11px] text-gray-500 line-clamp-1 mt-0.5">
                                                 {{ $stepKeterangan }}
@@ -288,7 +290,9 @@
 
                 {{-- Finish Status Banner (Green/Blue Bar matching mockup) --}}
                 <div class="mt-6">
-                    <div class="p-4 rounded-xl bg-[#09418A] text-white flex items-center justify-between shadow-md">
+                    @if($langkahCount > 0)
+                    <button type="button" x-on:click="$dispatch('open-service-map', { step: {{ $langkahCount - 1 }} })"
+                            class="w-full text-left p-4 rounded-xl bg-[#09418A] text-white flex items-center justify-between shadow-md">
                         <div class="flex items-center gap-3">
                             <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
                                 <svg class="w-5 h-5 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -296,11 +300,12 @@
                                 </svg>
                             </div>
                             <div>
-                                <span class="font-bold text-xs sm:text-sm block">Selesai di Loket Penyerahan</span>
-                                <span class="text-[10px] text-blue-200 block">Klik untuk melihat ringkasan &amp; langkah terakhir sebelum pulang</span>
+                                <span class="font-bold text-xs sm:text-sm block">{{ $layanan->langkah->last()->teks }}</span>
+                                <span class="text-[10px] text-blue-200 block">Lihat tahap terakhir di denah</span>
                             </div>
                         </div>
-                    </div>
+                    </button>
+                    @endif
 
                     <div class="flex items-center justify-between text-[10px] text-gray-400 mt-2 px-1">
                         <span>TANGGAL CETAK: {{ date('d/M/Y') }}</span>
@@ -337,14 +342,14 @@
                             </div>
                             <div class="flex items-center justify-between pb-1.5 border-b border-gray-100">
                                 <span class="font-medium text-gray-600">Jumat</span>
-                                <span class="font-bold text-[#0F2851]">08.00 – 11.30 WIB</span>
+                                <span class="font-bold text-[#0F2851]">08.00 – 11.00 WIB</span>
                             </div>
                             <div class="flex items-center justify-between pb-1.5 border-b border-gray-100 bg-blue-50/60 -mx-2 px-2 py-1 rounded">
                                 <div class="flex items-center gap-1.5">
                                     <span class="font-bold text-[#0B4DA2]">Sabtu</span>
                                     <span class="bg-[#0B4DA2] text-white text-[9px] font-bold px-1.5 py-0.2 rounded">Hari ini</span>
                                 </div>
-                                <span class="font-bold text-[#0B4DA2]">08.00 – 12.00 WIB</span>
+                                <span class="font-bold text-[#0B4DA2]">08.00 – 13.00 WIB</span>
                             </div>
                             <div class="flex items-center justify-between pt-1">
                                 <span class="font-medium text-gray-400">Minggu</span>

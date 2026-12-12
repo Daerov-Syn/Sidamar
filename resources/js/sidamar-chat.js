@@ -4,8 +4,7 @@ import privatePatterns from '../chat-private-patterns.json' with { type: 'json' 
 const privateData = privatePatterns.map(pattern => new RegExp(pattern, 'iu'));
 
 const officer = { label: 'Telepon petugas · +62 812-4690-7164', url: 'tel:+6281246907164' };
-const unavailable = 'Jawaban AI sedang tidak tersedia. Anda tetap bisa membuka panduan layanan, menggunakan kalkulator, atau menghubungi petugas.';
-const rupiah = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 });
+const unavailable = 'Jawaban AI sedang tidak tersedia. Anda tetap bisa membuka panduan layanan atau menghubungi petugas.';
 
 async function publicData(url, options = {}) {
     const response = await fetch(url, {
@@ -18,19 +17,17 @@ async function publicData(url, options = {}) {
 export default function sidamarChat() {
     return {
         catalog: [], messages: [], examples: [], choices: [],
-        context: {}, draft: '', busy: false, showEstimate: false, vehicle: '', paymentDate: '',
-        estimateUrl: '', calculateUrl: '', chatUrl: '', history: [], scrollArea: null,
+        context: {}, draft: '', busy: false,
+        chatUrl: '', history: [], scrollArea: null,
 
         init() {
             this.catalog = JSON.parse(this.$el.dataset.catalog);
             this.chatUrl = this.$el.dataset.chat;
-            this.estimateUrl = this.$el.dataset.estimate;
-            this.calculateUrl = this.$el.dataset.calculate;
             this.scrollArea = this.$el.querySelector('[x-ref="scrollArea"]');
             const first = this.catalog.find(service => service.slug === 'lapor-jual') || this.catalog[0];
             this.examples = [
                 ...(first ? ['Apa syarat ' + first.name + '?', 'Bagaimana alur ' + first.name + '?'] : []),
-                'Jam berapa SAMSAT Manyar buka?', 'Bagaimana cara menghitung estimasi pajak?', 'Mengapa hutan mangrove penting?',
+                'Jam berapa SAMSAT Manyar buka?', 'Mengapa hutan mangrove penting?',
             ];
         },
         openChat() { this.$refs.dialog.showModal(); },
@@ -68,7 +65,6 @@ export default function sidamarChat() {
         async ask(question) {
             if (this.busy || !question.trim()) { return; }
             this.choices = [];
-            this.showEstimate = false;
             const normalized = question.normalize('NFKC').replace(/\p{Cf}/gu, '');
             if (privateData.some(pattern => pattern.test(normalized))) {
                 this.reply('Silakan tulis ulang pertanyaan tanpa data pribadi seperti NIK, pelat, rangka, OTP, atau data pembayaran.', null, false);
@@ -110,7 +106,7 @@ export default function sidamarChat() {
             }
             switch (topic) {
                 case 'hours':
-                    this.reply('Kantor induk SAMSAT Manyar melayani Senin–Sabtu mulai pukul 08.00 WIB. Jam tutup yang tercantum di beranda dan panduan layanan berbeda. Untuk jam tutup, hari libur, atau jadwal gerai lain, silakan konfirmasi ke petugas sebelum berangkat.', officer);
+                    this.reply('Kantor induk SAMSAT Manyar melayani Senin–Kamis & Sabtu pukul 08.00–13.00 WIB, dan Jumat pukul 08.00–11.00 WIB. Untuk hari libur atau jadwal gerai lain, silakan konfirmasi ke petugas sebelum berangkat.', officer);
                     break;
                 case 'location':
                     this.reply('Kantor induk SAMSAT Manyar berada di Jl. Manyar Kertoarjo No. 1, Surabaya Timur. Untuk lokasi gerai atau titik layanan lainnya, silakan hubungi petugas.',
@@ -118,11 +114,6 @@ export default function sidamarChat() {
                     break;
                 case 'contact':
                     this.reply('Anda dapat menghubungi petugas SAMSAT Manyar di +62 812-4690-7164.', officer);
-                    break;
-                case 'tax':
-                    this.showEstimate = true;
-                    this.reply('Untuk memperkirakan PKB dan opsen tahunan di Kota Surabaya, pilih tipe dan tanggal bayar di bawah. Simulasi ini untuk kepemilikan pertama tanpa tunggakan. Untuk DPP resmi, kepemilikan berikutnya, atau tunggakan, gunakan kalkulator lengkap.',
-                        { label: 'Buka kalkulator lengkap', url: this.estimateUrl });
                     break;
                 default:
                     await this.askGemini(question, service);
@@ -151,27 +142,6 @@ export default function sidamarChat() {
                 this.reply(data.text, data.link, true, data.sources);
             } catch {
                 this.reply(unavailable, officer, false);
-            } finally {
-                this.busy = false;
-            }
-        },
-        async estimate() {
-            if (this.busy || !this.vehicle || !this.paymentDate) { return; }
-            this.busy = true;
-            try {
-                const result = await publicData(this.calculateUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ mode: 'tahunan', kendaraan: this.vehicle, tanggal_bayar: this.paymentDate }),
-                });
-                this.showEstimate = false;
-                this.reply('Estimasi ' + result.kendaraan + ' untuk ' + result.tanggal_bayar + '\nPKB ' + rupiah.format(result.pokok)
-                    + '\nOpsen ' + rupiah.format(result.opsen) + '\nTotal estimasi ' + rupiah.format(result.total)
-                    + '\n\n' + result.catatan + ' Konfirmasikan nominal akhir kepada petugas.',
-                    { label: 'Lihat kalkulator dan sumber perhitungan', url: this.estimateUrl });
-            } catch {
-                this.reply('Estimasi belum tersedia untuk pilihan ini. Periksa tanggal dan tipe kendaraan atau buka kalkulator lengkap.',
-                    { label: 'Buka kalkulator lengkap', url: this.estimateUrl });
             } finally {
                 this.busy = false;
             }

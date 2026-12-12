@@ -2,7 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Public\BerandaController;
-use App\Http\Controllers\Public\KalkulasiController;
 use App\Http\Controllers\Public\LayananController;
 use App\Http\Controllers\Public\MasukanController;
 use App\Http\Controllers\Admin\AuthController;
@@ -22,8 +21,6 @@ use App\Http\Controllers\Admin\PenggunaController;
 */
 
 Route::get('/', [BerandaController::class, 'index'])->name('beranda');
-Route::get('/estimasi-pajak', [KalkulasiController::class, 'index'])->name('estimasi.index');
-Route::post('/estimasi-pajak', [KalkulasiController::class, 'hitung'])->middleware('throttle:kalkulasi')->name('estimasi.hitung');
 
 Route::prefix('layanan')->name('layanan.')->group(function () {
     Route::get('/', [LayananController::class, 'index'])->name('index');

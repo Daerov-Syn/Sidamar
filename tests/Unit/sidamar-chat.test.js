@@ -12,7 +12,6 @@ const catalog = [sale, duplicate];
 test('questions, service aliases and follow-ups use published services', () => {
     assert.equal(interpret('Di mana alamat kantornya?', catalog).topic, 'location');
     assert.equal(interpret('Sampai pukul berapa?', catalog).topic, 'hours');
-    assert.equal(interpret('Hitungkan pajak saya', catalog).topic, 'tax');
     assert.deepEqual(interpret('Apa syarat dan alur STNK hilang?', catalog), { topic: 'guide', service: duplicate });
     assert.deepEqual(interpret('Lapor Jual', catalog, { pending: 'steps' }), { topic: 'steps', service: sale });
     assert.deepEqual(interpret('Apa saja dokumennya?', catalog, { service: sale }), { topic: 'documents', service: sale });
@@ -36,7 +35,7 @@ test('document qualifiers and step order come from the service record, including
     assert.deepEqual(serviceLines(records, 'steps'), ['1. Tahap kedua · B', '2. Tahap berikutnya · Arahan pengelola']);
 });
 
-test('the chat answers from the guide, asks Gemini with context, and opens the calculator only for estimates', async (t) => {
+test('the chat answers from the guide and asks Gemini with context', async (t) => {
     const chat = sidamarChat();
     chat.catalog = catalog;
     chat.chatUrl = '/api/v1/chat';
@@ -55,22 +54,18 @@ test('the chat answers from the guide, asks Gemini with context, and opens the c
     assert.match(chat.messages.at(-1).text, /Dokumen dari database/);
     assert.equal(requests.length, 0);
     await chat.ask('Apa itu opsen PKB?');
-    assert.equal(chat.showEstimate, false);
     assert.equal(chat.messages.at(-1).text, 'Penjelasan dari Gemini.');
     await chat.ask('Kalau kendaraan saya dari luar provinsi?');
     assert.deepEqual(requests[1].history.at(-1), { question: 'Apa itu opsen PKB?', answer: 'Penjelasan dari Gemini.' });
     await chat.ask('Apa bedanya lapor jual dan STNK duplikat?');
     assert.equal(requests[2].history.length, 2);
-    await chat.ask('Hitungkan estimasi pajak motor saya');
-    assert.equal(chat.showEstimate, true);
-    assert.equal(fetch.mock.callCount(), 4);
 
     fetch.mock.mockImplementation(async () => new Response(null, { status: 503 }));
     await chat.ask('Apa itu PKB?');
     assert.match(chat.messages.at(-1).text, /AI sedang tidak tersedia/);
     assert.equal(chat.messages.at(-1).link.url.startsWith('tel:'), true);
     await chat.ask('Jam berapa SAMSAT Manyar buka?');
-    assert.match(chat.messages.at(-1).text, /08\.00 WIB/);
+    assert.match(chat.messages.at(-1).text, /08\.00–13\.00 WIB/);
     assert.equal(chat.busy, false);
     assert.equal(fetch.mock.callCount(), 5);
 });
@@ -89,26 +84,6 @@ test('absent records, request failures and identities get no invented answers', 
     assert.doesNotMatch(JSON.stringify(chat.messages), /1234567812345678/);
     await chat.ask('Hitungkan pajak motor L 1234 XY');
     assert.match(chat.messages.at(-1).text, /tanpa data pribadi/);
-    assert.equal(chat.showEstimate, false);
     assert.doesNotMatch(JSON.stringify(chat.messages), /1234 XY/);
     assert.equal(fetch.mock.callCount(), 2);
-});
-
-test('a tax answer quotes only the calculator response and sends only simulation inputs', async (t) => {
-    const chat = sidamarChat();
-    chat.$nextTick = () => {};
-    chat.calculateUrl = '/api/v1/kalkulasi';
-    chat.vehicle = 'avanza-13-e-mt';
-    chat.paymentDate = '2026-11-30';
-    const fetch = t.mock.method(globalThis, 'fetch', async (url, options) => {
-        assert.equal(url, chat.calculateUrl);
-        assert.deepEqual(JSON.parse(options.body), { mode: 'tahunan', kendaraan: chat.vehicle, tanggal_bayar: chat.paymentDate });
-        return Response.json({ data: { kendaraan: 'Tipe referensi', tanggal_bayar: chat.paymentDate, pokok: 1000, opsen: 500, total: 1500, catatan: 'Catatan kalkulator.' } });
-    });
-    await chat.estimate();
-    assert.match(chat.messages.at(-1).text, /Total estimasi Rp\s*1\.500/);
-    fetch.mock.mockImplementation(async () => new Response(null, { status: 422 }));
-    await chat.estimate();
-    assert.match(chat.messages.at(-1).text, /belum tersedia/);
-    assert.doesNotMatch(chat.messages.at(-1).text, /Rp/);
 });
