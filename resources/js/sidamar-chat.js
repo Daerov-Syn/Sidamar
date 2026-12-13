@@ -27,7 +27,8 @@ export default function sidamarChat() {
             const first = this.catalog.find(service => service.slug === 'lapor-jual') || this.catalog[0];
             this.examples = [
                 ...(first ? ['Apa syarat ' + first.name + '?', 'Bagaimana alur ' + first.name + '?'] : []),
-                'Jam berapa SAMSAT Manyar buka?', 'Mengapa hutan mangrove penting?',
+                'Jam berapa SAMSAT Manyar buka?',
+                'Apa peran Bapenda Jatim dalam layanan SAMSAT?',
             ];
         },
         openChat() { this.$refs.dialog.showModal(); },
